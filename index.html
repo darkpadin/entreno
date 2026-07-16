@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Definición</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0D12;
+    --panel:#151824;
+    --panel-2:#1D2130;
+    --line:#2B3044;
+    --text:#F4F6FA;
+    --muted:#9AA3B5;
+    --ok:#22E58C;
+    --body-fill:#262B3D;
+    --body-line:#3D4460;
+    --radius:16px;
+    /* color del día activo (se sobreescribe por JS) */
+    --day:#FF3D5A;
+    --day-2:#FF7A3D;
+    --day-soft:rgba(255,61,90,.16);
+    --sec:#FFC53D;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif}
+  body{max-width:560px;margin:0 auto;padding:0 14px 96px;
+    background:
+      radial-gradient(700px 300px at 85% -60px, color-mix(in srgb, var(--day) 22%, transparent), transparent 70%),
+      var(--bg);
+    transition:background .4s}
+
+  /* ---------- Cabecera ---------- */
+  header{padding:24px 2px 12px}
+  .eyebrow{font-family:'Barlow Condensed';font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:13px;
+    background:linear-gradient(90deg,var(--day),var(--day-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  h1{font-family:'Barlow Condensed';font-weight:800;font-size:38px;line-height:.98;text-transform:uppercase;margin-top:4px;font-style:italic}
+  .sub{color:var(--muted);font-size:13px;margin-top:8px;line-height:1.5}
+  .sub b{color:var(--text);font-weight:600}
+
+  /* ---------- Historial semanal ---------- */
+  .weekbox{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px 14px;margin-top:14px}
+  .weekbox-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .wt{font-family:'Barlow Condensed';font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  .ws{font-size:11px;color:var(--muted)}
+  .weekstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .wd{display:flex;flex-direction:column;align-items:center;gap:5px}
+  .wd-dot{width:100%;height:30px;border-radius:9px;background:var(--panel-2);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:800;font-size:12px;font-style:italic}
+  .wd.today .wd-dot{box-shadow:0 0 0 2px var(--day)}
+  .wd-l{font-size:10px;color:var(--muted);font-weight:600}
+
+  /* ---------- Pestañas de día ---------- */
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 6px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:20}
+  .tab{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 4px 9px;text-align:center;cursor:pointer;transition:all .18s;position:relative;overflow:hidden}
+  .tab .d{font-family:'Barlow Condensed';font-weight:800;font-size:21px;line-height:1;font-style:italic}
+  .tab .l{font-size:10px;color:var(--muted);margin-top:3px;text-transform:uppercase;letter-spacing:.07em;font-weight:600}
+  .tab.active{border-color:transparent;background:linear-gradient(135deg,var(--tc),var(--tc2));transform:translateY(-1px);box-shadow:0 6px 18px -6px var(--tc)}
+  .tab.active .d,.tab.active .l{color:#0B0D12}
+  .tab:focus-visible{outline:2px solid var(--day);outline-offset:2px}
+
+  .day-head{display:flex;align-items:baseline;justify-content:space-between;margin:12px 2px 4px;gap:10px}
+  .day-title{font-family:'Barlow Condensed';font-weight:800;font-size:26px;text-transform:uppercase;font-style:italic;
+    background:linear-gradient(90deg,var(--day),var(--day-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .day-meta{font-size:11.5px;color:var(--muted);text-align:right}
+
+  /* barra de progreso del día */
+  .bar{height:8px;border-radius:6px;background:var(--panel-2);margin:8px 2px 16px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0%;border-radius:6px;background:linear-gradient(90deg,var(--day),var(--day-2));transition:width .3s}
+
+  /* leyenda */
+  .legend{display:flex;gap:16px;align-items:center;margin:0 2px 12px;font-size:11.5px;color:var(--muted)}
+  .legend span{display:flex;align-items:center;gap:6px}
+  .sw{width:12px;height:12px;border-radius:4px}
+  .sw.p{background:linear-gradient(135deg,var(--day),var(--day-2))}
+  .sw.s{background:var(--sec)}
+
+  /* ---------- Calentamiento ---------- */
+  .warm{background:linear-gradient(135deg, color-mix(in srgb, var(--day) 14%, var(--panel)), var(--panel));
+    border:1px solid color-mix(in srgb, var(--day) 45%, var(--line));border-radius:var(--radius);margin-bottom:14px;overflow:hidden}
+  .warm-head{display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer}
+  .warm-head .ico{font-size:20px}
+  .warm-head .t{font-family:'Barlow Condensed';font-weight:800;font-size:19px;text-transform:uppercase;font-style:italic;flex:1}
+  .warm-head .m{font-size:11px;color:var(--muted)}
+  .warm-list{display:none;padding:0 14px 12px}
+  .warm.open .warm-list{display:block}
+  .witem{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px dashed color-mix(in srgb, var(--day) 30%, var(--line));font-size:13.5px}
+  .witem .wname{flex:1;line-height:1.35}
+  .witem .wname small{display:block;color:var(--muted);font-size:11.5px;margin-top:1px}
+  .wcheck{width:26px;height:26px;min-width:26px;border-radius:8px;border:2px solid color-mix(in srgb, var(--day) 60%, var(--line));background:transparent;cursor:pointer;color:transparent;font-weight:700;font-size:14px;transition:all .15s}
+  .wcheck.done{background:linear-gradient(135deg,var(--day),var(--day-2));border-color:transparent;color:#0B0D12}
+
+  /* ---------- Tarjeta de ejercicio ---------- */
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:13px;overflow:hidden;transition:border-color .2s}
+  .card.completed{border-color:var(--ok)}
+  .card-top{display:grid;grid-template-columns:104px 1fr;cursor:pointer}
+  .fig{background:radial-gradient(120px 160px at 50% 40%, color-mix(in srgb, var(--day) 12%, var(--panel-2)), var(--panel-2));
+    display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 6px 6px;border-right:1px solid var(--line)}
+  .fig svg{width:100%;height:auto;max-height:132px}
+  .fig .vlabel{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:4px}
+  .info{padding:14px 14px 10px;min-width:0}
+  .num{font-family:'Barlow Condensed';font-weight:800;font-size:12px;font-style:italic;color:var(--day);letter-spacing:.05em}
+  .ex-name{font-family:'Barlow Condensed';font-weight:700;font-size:20px;line-height:1.08;text-transform:uppercase}
+  .ex-target{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.4}
+  .mach{font-size:11px;color:color-mix(in srgb, var(--day) 75%, var(--text));margin-top:5px;line-height:1.35;font-weight:500}
+  .scheme{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
+  .chip{font-family:'Barlow Condensed';font-weight:700;font-size:16px;font-style:italic;border-radius:9px;padding:3px 11px;letter-spacing:.04em;
+    background:linear-gradient(135deg,var(--day),var(--day-2));color:#0B0D12}
+  .chip.rest{background:var(--panel-2);color:var(--muted);border:1px solid var(--line);font-family:'Inter';font-size:11px;font-weight:500;font-style:normal;display:flex;align-items:center}
+  .caret{float:right;color:var(--muted);font-size:11px;margin-top:3px;transition:transform .15s}
+  .card.open .caret{transform:rotate(180deg)}
+
+  /* series */
+  .sets{display:flex;gap:8px;padding:2px 14px 14px}
+  .set-dot{flex:1;height:38px;border-radius:11px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--muted);
+    font-family:'Barlow Condensed';font-weight:700;font-size:16px;font-style:italic;cursor:pointer;transition:all .15s}
+  .set-dot:active{transform:scale(.94)}
+  .set-dot.done{background:var(--ok);border-color:var(--ok);color:#06130C;box-shadow:0 4px 14px -4px var(--ok)}
+  .set-dot:focus-visible{outline:2px solid var(--day);outline-offset:2px}
+
+  /* selector de variante: ejercicio libre vs máquina Panatta */
+  .varsel{display:flex;gap:6px;margin-top:8px}
+  .varbtn{flex:1;min-width:0;border-radius:10px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--muted);
+    font-family:'Barlow Condensed';font-weight:700;font-size:14px;font-style:italic;letter-spacing:.03em;text-transform:uppercase;
+    padding:7px 6px;cursor:pointer;transition:all .15s;line-height:1.15;overflow:hidden;text-overflow:ellipsis}
+  .varbtn:active{transform:scale(.96)}
+  .varbtn.sel{background:linear-gradient(135deg,var(--day),var(--day-2));border-color:transparent;color:#0B0D12;box-shadow:0 4px 12px -5px var(--day)}
+  .varbtn:focus-visible{outline:2px solid var(--day);outline-offset:2px}
+
+  .tech{display:none;border-top:1px dashed var(--line);padding:12px 14px;font-size:13px;color:var(--muted);line-height:1.6}
+  .tech b{color:var(--text)}
+  .card.open .tech{display:block}
+
+  /* día completado */
+  .donebanner{display:none;background:linear-gradient(135deg,var(--ok),#12b56b);color:#06130C;border-radius:var(--radius);
+    padding:16px;text-align:center;font-family:'Barlow Condensed';font-weight:800;font-size:20px;font-style:italic;text-transform:uppercase;margin-bottom:14px}
+  .donebanner.show{display:block}
+
+  /* pie */
+  .foot{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(to top,var(--bg) 60%,transparent);padding:18px 14px 14px;display:flex;justify-content:center;z-index:30}
+  .foot-inner{max-width:560px;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
+  .foot-inner b{font-family:'Barlow Condensed';font-size:20px;font-weight:800;font-style:italic;color:var(--text)}
+  .reset{background:none;border:1px solid var(--line);color:var(--muted);border-radius:9px;padding:7px 13px;font-size:11px;cursor:pointer;font-family:'Inter';font-weight:500}
+  .reset:hover{color:var(--text);border-color:var(--muted)}
+
+  @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow" id="eyebrow">Plan de definición</div>
+  <h1>Modo Definición 🔥</h1>
+  <div class="sub">Marca el calentamiento y cada serie al completarla.<br><b>RIR 1-2</b> en básicos · <b>RIR 0-1</b> en aislamiento.</div>
+</header>
+
+<div class="weekbox">
+  <div class="weekbox-top">
+    <span class="wt">Esta semana</span>
+    <span class="ws" id="weekSummary"></span>
+  </div>
+  <div class="weekstrip" id="weekStrip"></div>
+</div>
+
+<div class="tabs" id="tabs" role="tablist"></div>
+
+<div class="day-head">
+  <div class="day-title" id="dayTitle"></div>
+  <div class="day-meta" id="dayMeta"></div>
+</div>
+<div class="bar"><i id="barFill"></i></div>
+
+<div class="legend">
+  <span><i class="sw p"></i>Músculo principal</span>
+  <span><i class="sw s"></i>Secundario</span>
+</div>
+
+<div id="content"></div>
+
+<div class="foot">
+  <div class="foot-inner">
+    <div>Progreso de hoy&nbsp; <b id="progress">0 / 0</b></div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="reset" id="backupBtn" title="Guardar copia de seguridad">⬇ Copia</button>
+      <button class="reset" id="restoreBtn" title="Restaurar copia">⬆ Restaurar</button>
+      <button class="reset" id="resetBtn">Reiniciar día</button>
+    </div>
+  </div>
+  <input type="file" id="restoreFile" accept="application/json" style="display:none">
+</div>
+
+<script>
+/* ============ Mapa muscular SVG ============ */
+function bodySVG(view, primary, secondary){
+  const P = new Set(primary), S = new Set(secondary||[]);
+  const f = id => P.has(id) ? "url(#gradP)" : S.has(id) ? "var(--sec)" : "var(--body-fill)";
+  const defs = `<defs><linearGradient id="gradP" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="var(--day)"/><stop offset="1" stop-color="var(--day-2)"/></linearGradient></defs>`;
+  if(view === "front") return `
+  <svg viewBox="0 0 120 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${defs}
+    <g stroke="var(--body-line)" stroke-width="1.2">
+      <circle cx="60" cy="18" r="11" fill="var(--body-fill)"/>
+      <rect x="55" y="28" width="10" height="8" fill="var(--body-fill)"/>
+      <path d="M38 38 L82 38 L78 100 L42 100 Z" fill="var(--body-fill)"/>
+      <path d="M42 42 L59 42 L59 62 Q50 66 43 60 Z" fill="${f('pecs')}"/>
+      <path d="M78 42 L61 42 L61 62 Q70 66 77 60 Z" fill="${f('pecs')}"/>
+      <path d="M50 66 L70 66 L68 100 L52 100 Z" fill="${f('abs')}"/>
+      <line x1="60" y1="66" x2="60" y2="100" stroke="var(--body-line)"/>
+      <line x1="51" y1="76" x2="69" y2="76" stroke="var(--body-line)"/>
+      <line x1="51" y1="87" x2="69" y2="87" stroke="var(--body-line)"/>
+      <path d="M44 64 L49 66 L51 100 L43 100 Z" fill="${f('oblic')}"/>
+      <path d="M76 64 L71 66 L69 100 L77 100 Z" fill="${f('oblic')}"/>
+      <path d="M32 38 Q38 32 46 36 L44 48 Q35 48 32 44 Z" fill="${f('delts_f')}"/>
+      <path d="M88 38 Q82 32 74 36 L76 48 Q85 48 88 44 Z" fill="${f('delts_f')}"/>
+      <path d="M29 42 Q27 48 30 54 L36 50 L33 43 Z" fill="${f('delt_lat')}"/>
+      <path d="M91 42 Q93 48 90 54 L84 50 L87 43 Z" fill="${f('delt_lat')}"/>
+      <path d="M30 55 L38 52 L36 76 L29 74 Z" fill="${f('biceps')}"/>
+      <path d="M90 55 L82 52 L84 76 L91 74 Z" fill="${f('biceps')}"/>
+      <path d="M28 77 L36 78 L33 102 L27 100 Z" fill="${f('forearms')}"/>
+      <path d="M92 77 L84 78 L87 102 L93 100 Z" fill="${f('forearms')}"/>
+      <path d="M42 101 L78 101 L74 118 L46 118 Z" fill="var(--body-fill)"/>
+      <path d="M45 119 L58 119 L56 168 L46 168 Z" fill="${f('quads')}"/>
+      <path d="M75 119 L62 119 L64 168 L74 168 Z" fill="${f('quads')}"/>
+      <rect x="47" y="169" width="9" height="8" fill="var(--body-fill)"/>
+      <rect x="64" y="169" width="9" height="8" fill="var(--body-fill)"/>
+      <path d="M47 178 L56 178 L54 218 L48 218 Z" fill="${f('calves_f')}"/>
+      <path d="M73 178 L64 178 L66 218 L72 218 Z" fill="${f('calves_f')}"/>
+    </g>
+  </svg>`;
+  return `
+  <svg viewBox="0 0 120 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${defs}
+    <g stroke="var(--body-line)" stroke-width="1.2">
+      <circle cx="60" cy="18" r="11" fill="var(--body-fill)"/>
+      <rect x="55" y="28" width="10" height="8" fill="var(--body-fill)"/>
+      <path d="M38 38 L82 38 L78 100 L42 100 Z" fill="var(--body-fill)"/>
+      <path d="M48 38 L60 34 L72 38 L60 56 Z" fill="${f('traps')}"/>
+      <path d="M32 38 Q38 33 46 36 L44 48 Q35 48 32 44 Z" fill="${f('delt_rear')}"/>
+      <path d="M88 38 Q82 33 74 36 L76 48 Q85 48 88 44 Z" fill="${f('delt_rear')}"/>
+      <path d="M43 50 L57 56 L54 84 L44 78 Z" fill="${f('lats')}"/>
+      <path d="M77 50 L63 56 L66 84 L76 78 Z" fill="${f('lats')}"/>
+      <path d="M52 84 L68 84 L66 100 L54 100 Z" fill="${f('lowback')}"/>
+      <path d="M30 54 L38 52 L36 76 L29 74 Z" fill="${f('triceps')}"/>
+      <path d="M90 54 L82 52 L84 76 L91 74 Z" fill="${f('triceps')}"/>
+      <path d="M28 77 L36 78 L33 102 L27 100 Z" fill="var(--body-fill)"/>
+      <path d="M92 77 L84 78 L87 102 L93 100 Z" fill="var(--body-fill)"/>
+      <path d="M43 101 L59 101 L58 120 Q49 124 44 118 Z" fill="${f('glutes')}"/>
+      <path d="M77 101 L61 101 L62 120 Q71 124 76 118 Z" fill="${f('glutes')}"/>
+      <path d="M45 122 L58 122 L56 168 L46 168 Z" fill="${f('hams')}"/>
+      <path d="M75 122 L62 122 L64 168 L74 168 Z" fill="${f('hams')}"/>
+      <rect x="47" y="169" width="9" height="8" fill="var(--body-fill)"/>
+      <rect x="64" y="169" width="9" height="8" fill="var(--body-fill)"/>
+      <path d="M47 178 L56 178 L54 218 L48 218 Z" fill="${f('calves_b')}"/>
+      <path d="M73 178 L64 178 L66 218 L72 218 Z" fill="${f('calves_b')}"/>
+    </g>
+  </svg>`;
+}
+
+/* ============ Datos ============ */
+const DAYS = [
+ {
+  id:"d1", tab:"D1", label:"Torso F", title:"Torso · Fuerza", meta:"Básicos RIR 1-2 · 2-3 min · Aislamiento RIR 0-1 · 60-90 s",
+  c:["#FF3D5A","#FF7A3D"],
+  warm:[
+   {n:"Cardio suave", d:"5 min bici o cinta, ritmo cómodo"},
+   {n:"Rotaciones de hombro con banda", d:"2 × 12 (dislocaciones o pass-throughs)"},
+   {n:"Band pull-aparts", d:"2 × 15 — activa deltoide posterior y escápulas"},
+   {n:"Flexiones", d:"1 × 10 lentas, activando el pecho"},
+   {n:"Aproximación en press banca", d:"Barra ×10 → 50% ×8 → 70% ×4 → peso de trabajo"}
+  ],
+  ex:[
+   {n:"Press banca", s:4, r:"5-6", rest:"3 min", view:"front", p:["pecs"], sec:["delts_f","triceps"],
+    t:"<b>Retrae escápulas</b> antes de sacar la barra. Bajada 2-3 s hasta el pecho. No bloquees el codo arriba: mantén tensión. Pesado, pero deja 1-2 reps en reserva.",
+    tg:"Pectoral · Deltoide anterior, tríceps"},
+   {n:"Remo con barra", s:4, r:"6-8", rest:"2-3 min", view:"back", p:["lats"], sec:["traps","biceps","lowback"],
+    t:"Torso a ~45°, agarre prono algo más ancho que los hombros. Lleva la barra al abdomen bajo con los codos a ~45° del torso. Aprieta escápulas al final. Sin balanceo lumbar.",
+    tg:"Dorsal · Trapecio, bíceps"},
+   {n:"Press militar", s:3, r:"6-8", rest:"2-3 min", view:"front", p:["delts_f"], sec:["delt_lat","triceps"],
+    t:"De pie o sentado. Glúteo y abdomen apretados para no arquear la lumbar. La barra pasa cerca de la cara y, al bloquear arriba, mete la cabeza «a través» de los brazos.",
+    tg:"Deltoide anterior · Lateral, tríceps"},
+   {n:"Jalón al pecho / Dominadas", s:3, r:"8-10", rest:"2 min", view:"back", p:["lats"], sec:["biceps","delt_rear"],
+    t:"Agarre algo más ancho que los hombros. Pecho arriba, inclínate máximo 15° y lleva los codos «hacia el bolsillo». No tires con el brazo: inicia el movimiento con la escápula.",
+    tg:"Dorsal · Bíceps"},
+   {n:"Aperturas (mancuerna o cable)", s:3, r:"12-15", rest:"60-90 s", view:"front", p:["pecs"], sec:["delts_f"],
+    t:"<b>Prioridad pecho.</b> Rango completo: siente el estiramiento en el pectoral, no en el hombro. Codos semiflexionados y fijos. Última serie al fallo.",
+    tg:"Pectoral · Deltoide anterior"},
+   {n:"Elevaciones laterales", s:3, r:"12-15", rest:"60 s", view:"front", p:["delt_lat"], sec:[],
+    t:"<b>Clave mens physique:</b> el deltoide lateral necesita frecuencia 2x. Codos semiflexionados, sube liderando con el codo hasta la horizontal. Peso moderado, cero balanceo.",
+    tg:"Deltoide lateral"},
+   {n:"Curl de bíceps con barra", s:2, r:"8-10", rest:"—", view:"front", p:["biceps"], sec:["forearms"],
+    t:"Codos pegados al torso. Baja controlado en 2 s. Sin balanceo. <b>Superserie</b> con la extensión de tríceps: haz una serie de curl e inmediatamente una de tríceps, descansa 60-90 s y repite.",
+    tg:"Bíceps · Antebrazo"},
+   {n:"Extensión de tríceps en polea", s:2, r:"10-12", rest:"60-90 s", view:"back", p:["triceps"], sec:[],
+    t:"Cuerda o barra recta. Codos fijos al costado, extiende del todo y aprieta 1 s. En <b>superserie</b> con el curl. Última serie al fallo.",
+    tg:"Tríceps"},
+   {n:"Cardio: andar en cuesta", s:1, r:"20 min", rest:"—", view:"front", p:[], sec:[],
+    t:"Cinta a 10-12% de inclinación y 5-6 km/h: debes poder mantener una conversación. Es LISS, no un sprint — suma gasto calórico sin robar recuperación. Justo después de las pesas es el momento ideal.",
+    tg:"Cardio LISS · Gasto calórico"}
+  ]
+ },
+ {
+  id:"d2", tab:"D2", label:"Pierna F", title:"Pierna · Fuerza", meta:"Básicos RIR 1-2 · 2-3 min · Aislamiento RIR 0-1 · 60-90 s",
+  c:["#2E8BFF","#27E0D4"],
+  warm:[
+   {n:"Cardio suave", d:"5 min bici, ritmo cómodo"},
+   {n:"Movilidad de cadera", d:"90/90 o círculos de cadera, 8 por lado"},
+   {n:"Movilidad de tobillo", d:"Rodilla a pared, 10 por lado"},
+   {n:"Sentadilla con peso corporal", d:"1 × 15 profundas y lentas"},
+   {n:"Aproximación en sentadilla", d:"Barra ×10 → 50% ×8 → 70% ×4 → peso de trabajo"}
+  ],
+  ex:[
+   {n:"Sentadilla", s:4, r:"5-6", rest:"3 min", view:"front", p:["quads"], sec:["oblic","abs"],
+    t:"Profundidad hasta romper paralela si tu movilidad lo permite. Rodillas en línea con los pies. Coge aire y aprieta el core antes de bajar.",
+    tg:"Cuádriceps · Glúteo, core"},
+   {n:"Peso muerto rumano", s:3, r:"8-10", rest:"2-3 min", view:"back", p:["hams","glutes"], sec:["lowback"],
+    t:"Cadera atrás, barra pegada a las piernas. Baja hasta sentir el estiramiento del femoral, no hasta el suelo. Espalda neutra siempre.",
+    tg:"Isquios, glúteo · Lumbar"},
+   {n:"Prensa", s:3, r:"10-12", rest:"2 min", view:"front", p:["quads"], sec:[],
+    t:"Pies a anchura de hombros. No despegues la cadera del respaldo ni bloquees las rodillas de golpe arriba. Rango completo y controlado.",
+    tg:"Cuádriceps · Glúteo"},
+   {n:"Curl femoral tumbado", s:3, r:"10-12", rest:"90 s", view:"back", p:["hams"], sec:["calves_b"],
+    t:"Cadera pegada al banco (si se levanta, pierdes tensión del isquio). Sube en 1 s, baja en 2-3 s. Última serie al fallo.",
+    tg:"Isquiotibiales · Gemelo (asiste)"},
+   {n:"Gemelo de pie", s:4, r:"10-12", rest:"60 s", view:"back", p:["calves_b"], sec:[],
+    t:"Con la rodilla extendida trabaja el <b>gastrocnemio</b>. Pausa de 1 s abajo (estiramiento) y 1 s arriba. Nada de rebotes.",
+    tg:"Gastrocnemio (gemelo)"},
+   {n:"Rueda abdominal / crunch en polea", s:3, r:"10-15", rest:"60 s", view:"front", p:["abs"], sec:["oblic"],
+    t:"En la rueda: pelvis en retroversión, no dejes caer la lumbar. En polea: flexiona la columna, no tires con los brazos.",
+    tg:"Recto abdominal · Oblicuos"},
+   {n:"Cardio: andar en cuesta", s:1, r:"20 min", rest:"—", view:"front", p:[], sec:[],
+    t:"Cinta a 10-12% de inclinación y 5-6 km/h, ritmo conversacional. Tras el día de pierna, si las piernas están muy cargadas, baja la inclinación al 6-8% — el objetivo es sumar pasos, no castigar.",
+    tg:"Cardio LISS · Gasto calórico"}
+  ]
+ },
+ {
+  id:"d4", tab:"D3", label:"Torso V", title:"Torso · Volumen / Estética", meta:"Foco: pecho, deltoide lateral, espalda 2x · RIR 0-2",
+  c:["#B44BFF","#FF3DA6"],
+  warm:[
+   {n:"Cardio suave", d:"5 min, ritmo cómodo"},
+   {n:"Rotadores externos con banda", d:"2 × 12 por lado — salud de hombro"},
+   {n:"Band pull-aparts", d:"2 × 15"},
+   {n:"Aperturas muy ligeras", d:"1 × 15 — despierta la conexión con el pecho"},
+   {n:"Aproximación en press inclinado", d:"Ligero ×10 → 60% ×6 → peso de trabajo"}
+  ],
+  ex:[
+   {n:"Press inclinado con mancuernas", s:4, r:"8-10", rest:"2-3 min", view:"front", p:["pecs"], sec:["delts_f","triceps"],
+    t:"Banco a 30°. Bajada profunda de 2-3 s, siente el estiramiento del pecho alto. Las mancuernas no chocan arriba: mantén la tensión.",
+    tg:"Pectoral (clavicular) · Deltoide ant., tríceps"},
+   {n:"Cruce de cables bajo-alto", s:3, r:"12-15", rest:"60-90 s", view:"front", p:["pecs"], sec:["delts_f"],
+    t:"<b>Punto débil.</b> Poleas abajo, sube en diagonal hasta la altura de la clavícula. Aprieta 1 s arriba. Si el hombro roba, baja el peso.",
+    tg:"Pectoral clavicular · Deltoide anterior"},
+   {n:"Fondos en paralelas", s:3, r:"10-12", rest:"2 min", view:"front", p:["pecs"], sec:["triceps","delts_f"],
+    t:"Inclínate hacia delante para cargar el pecho. Baja hasta sentir estiramiento sin dolor de hombro. Lastra si superas las 12 reps.",
+    tg:"Pectoral bajo/externo · Tríceps"},
+   {n:"Remo sentado en polea", s:3, r:"10-12", rest:"2 min", view:"back", p:["lats"], sec:["traps","biceps"],
+    t:"<b>Amplitud dorsal:</b> la espalda necesita frecuencia 2x igual que el pecho. Agarre neutro, pecho arriba, lleva los codos atrás sin encoger hombros. Aprieta escápulas 1 s al final.",
+    tg:"Dorsal · Trapecio, bíceps"},
+   {n:"Elevaciones laterales", s:4, r:"12-15", rest:"60 s", view:"front", p:["delt_lat"], sec:[],
+    t:"Codos ligeramente flexionados, sube hasta la horizontal liderando con el codo. Peso moderado, cero balanceo. Clave para la anchura.",
+    tg:"Deltoide lateral"},
+   {n:"Facepull / pájaros", s:3, r:"15", rest:"60 s", view:"back", p:["delt_rear"], sec:["traps"],
+    t:"Tira de la cuerda hacia la cara con codos altos y rota externamente al final. Salud de hombro + look 3D.",
+    tg:"Deltoide posterior · Trapecio"},
+   {n:"Curl inclinado / martillo", s:3, r:"10-12", rest:"—", view:"front", p:["biceps"], sec:["forearms"],
+    t:"En banco inclinado el bíceps trabaja estirado: baja del todo. Martillo si quieres más braquial y antebrazo. <b>Superserie</b> con la extensión sobre cabeza: alterna sin descanso entre ambos, 60-90 s entre rondas.",
+    tg:"Bíceps · Braquial, antebrazo"},
+   {n:"Extensión de tríceps sobre cabeza", s:2, r:"12-15", rest:"60-90 s", view:"back", p:["triceps"], sec:[],
+    t:"Cuerda en polea baja, codos apuntando al techo. Trabaja la <b>cabeza larga en estiramiento</b> — la que más masa da al brazo. En <b>superserie</b> con el curl. Última serie al fallo.",
+    tg:"Tríceps (cabeza larga)"},
+   {n:"Cardio: andar en cuesta", s:1, r:"20 min", rest:"—", view:"front", p:[], sec:[],
+    t:"Cinta a 10-12% de inclinación y 5-6 km/h, ritmo conversacional. LISS puro: suma gasto calórico sin interferir con la recuperación.",
+    tg:"Cardio LISS · Gasto calórico"}
+  ]
+ },
+ {
+  id:"d5", tab:"D4", label:"Pierna P", title:"Pierna · Posterior + Core", meta:"Foco: cadena posterior, glúteo · RIR 0-2",
+  c:["#22E58C","#B8F135"],
+  warm:[
+   {n:"Cardio suave", d:"5 min bici"},
+   {n:"Puente de glúteo", d:"2 × 15 — activa el glúteo antes de cargar"},
+   {n:"Monster walks con banda", d:"2 × 10 pasos por lado"},
+   {n:"Zancadas dinámicas sin peso", d:"1 × 8 por pierna"},
+   {n:"Aproximación en peso muerto / hip thrust", d:"Ligero ×8 → 60% ×5 → peso de trabajo"}
+  ],
+  ex:[
+   {n:"Peso muerto / Hip thrust", s:4, r:"6-8", rest:"3 min", view:"back", p:["glutes","hams"], sec:["lowback","traps"],
+    t:"Peso muerto: barra pegada, espalda neutra, «empuja el suelo». Hip thrust: pausa de 1 s arriba con el glúteo apretado, mirada al frente.",
+    tg:"Glúteo, isquios · Lumbar, trapecio"},
+   {n:"Zancadas / sentadilla búlgara", s:3, r:"10-12 /pierna", rest:"2 min", view:"front", p:["quads"], sec:["oblic"],
+    t:"Paso largo = más glúteo; paso corto = más cuádriceps. Torso ligeramente inclinado en la búlgara para cargar el glúteo.",
+    tg:"Cuádriceps, glúteo"},
+   {n:"Curl femoral sentado", s:3, r:"12-15", rest:"90 s", view:"back", p:["hams"], sec:["calves_b"],
+    t:"Con la cadera flexionada el isquio trabaja más estirado que en la versión tumbada — mayor estímulo. Baja en 2-3 s. Última serie al fallo.",
+    tg:"Isquiotibiales · Gemelo (asiste)"},
+   {n:"Extensión de cuádriceps", s:3, r:"12-15", rest:"60-90 s", view:"front", p:["quads"], sec:[],
+    t:"Pausa de 1 s arriba con la pierna extendida. Última serie al fallo.",
+    tg:"Cuádriceps"},
+   {n:"Gemelo sentado", s:3, r:"12-15", rest:"60 s", view:"back", p:["calves_b"], sec:[],
+    t:"Con la rodilla flexionada el gastrocnemio se desactiva y trabaja el <b>sóleo</b> — complementa al gemelo de pie del D2. Pausa abajo, sin rebotes.",
+    tg:"Sóleo"},
+   {n:"Plancha con peso", s:3, r:"45-60 s", rest:"60 s", view:"front", p:["abs"], sec:["oblic"],
+    t:"Disco en la zona lumbar-media. Pelvis en retroversión, glúteo apretado. Si tiembla, está funcionando.",
+    tg:"Core completo"},
+   {n:"Cardio: andar en cuesta", s:1, r:"20 min", rest:"—", view:"front", p:[], sec:[],
+    t:"Cinta a 10-12% de inclinación y 5-6 km/h, ritmo conversacional. Si la sesión de posterior ha sido dura, baja la inclinación — la constancia semanal vale más que la intensidad de un día.",
+    tg:"Cardio LISS · Gasto calórico"}
+  ]
+ },
+ {
+  id:"drest", tab:"D5", label:"Descanso", title:"Descanso · Recuperación", meta:"Sin pesas · NEAT alto — el músculo crece cuando descansas",
+  c:["#8A93A8","#C2CBDC"],
+  warm:[],
+  ex:[
+   {n:"Paseo suave", s:1, r:"30-45 min", rest:"—", view:"front", p:[], sec:[],
+    t:"Ritmo cómodo, mejor al aire libre. Mantiene el NEAT alto los días sin gimnasio — clave para que el déficit siga avanzando sin tocar la recuperación. Márcalo para que cuente en tu semana.",
+    tg:"Recuperación activa · NEAT"},
+   {n:"Movilidad y estiramientos", s:1, r:"10-15 min", rest:"—", view:"front", p:[], sec:[],
+    t:"Cadera (90/90), tobillo, hombro y pectoral. Estiramientos suaves de 30 s por posición, sin dolor. Mejora el rango de tus básicos y descarga la tensión acumulada de la semana.",
+    tg:"Movilidad general"}
+  ]
+ },
+ {
+  id:"dhiit", tab:"D6", label:"HIIT", title:"HIIT + Core", meta:"1x/semana · Mín. 24 h de distancia de los días de pierna",
+  c:["#FFB020","#FF4D3D"],
+  warm:[
+   {n:"Cardio progresivo", d:"5 min subiendo el ritmo poco a poco"},
+   {n:"Movilidad dinámica", d:"Círculos de cadera y tobillo, 8 por lado"},
+   {n:"Aceleraciones", d:"3 × 10 s al 70-80%, recuperando 50 s entre cada una"}
+  ],
+  ex:[
+   {n:"Intervalos 30/90", s:8, r:"30 s a tope", rest:"90 s suave", view:"front", p:["quads"], sec:["calves_f"],
+    t:"Bici estática, cinta en cuesta o elíptica. 30 s a RPE 9 (no podrías hablar) + 90 s muy suave pedaleando/andando. <b>Cada botón es una ronda.</b> Empieza con 6 rondas la primera semana y sube a 8. Si en la última ronda mantienes la potencia de la primera, la intensidad era la correcta.",
+    tg:"Sistema cardiovascular · Tren inferior"},
+   {n:"Elevaciones de piernas colgado", s:3, r:"10-15", rest:"60 s", view:"front", p:["abs"], sec:["oblic","forearms"],
+    t:"Colgado de la barra, sube las piernas (o las rodillas si es mucho) inclinando la <b>pelvis en retroversión</b> al final — ahí trabaja el abdomen y no el psoas. Sin balanceo: baja controlado.",
+    tg:"Recto abdominal · Oblicuos"},
+   {n:"Enfriamiento", s:1, r:"5 min", rest:"—", view:"front", p:[], sec:[],
+    t:"Cardio muy suave hasta que baje el pulso + estiramiento de cuádriceps e isquios.",
+    tg:"Vuelta a la calma"}
+  ]
+ }
+];
+
+/* ============ Máquinas Panatta ============ */
+const MAQ = {
+ "Press banca":"Barra libre si hay rack · si no: Chest Press",
+ "Remo con barra":"Pulley Row (remo sentado en polea)",
+ "Press militar":"Shoulder Press o Multi Press (vertical)",
+ "Jalón al pecho / Dominadas":"Lat Machine / Lat Pulldown",
+ "Curl de bíceps con barra":"Curling Machine o banco Scott",
+ "Aperturas (mancuerna o cable)":"Pec-deck (Super Vertical Chest Press)",
+ "Sentadilla":"Rack libre · si no: Smith",
+ "Peso muerto rumano":"Barra libre (mejor sin máquina)",
+ "Prensa":"Leg Press 45° / horizontal",
+ "Curl femoral tumbado":"Leg Curl tumbado o kneeling",
+ "Gemelo de pie":"Standing Calf (o Viking Press & Calf)",
+ "Rueda abdominal / crunch en polea":"Dual Abdominal · Lower Back",
+ "Press inclinado con mancuernas":"Banco inclinado + mancuernas (o Chest Press inclinado)",
+ "Cruce de cables bajo-alto":"Cable Crossover",
+ "Fondos en paralelas":"Paralelas / Power Tower",
+ "Elevaciones laterales":"Lateral Deltoids Machine ⭐",
+ "Facepull / pájaros":"Super Peck Back o polea con cuerda",
+ "Curl inclinado / martillo":"Mancuernas en banco inclinado",
+ "Peso muerto / Hip thrust":"Master Gluteus (hip thrust) ⭐",
+ "Zancadas / sentadilla búlgara":"Mancuernas (mejor libre)",
+ "Curl femoral sentado":"Leg Curl sentado",
+ "Extensión de cuádriceps":"Leg Extension",
+ "Gemelo sentado":"Seated Calf",
+ "Plancha con peso":"Peso corporal + disco",
+ "Extensión de tríceps en polea":"Polea con cuerda o Triceps Machine",
+ "Remo sentado en polea":"Pulley Row (agarre neutro)",
+ "Extensión de tríceps sobre cabeza":"Polea baja con cuerda (o mancuerna a dos manos)",
+ "Elevaciones de piernas colgado":"Power Tower o barra de dominadas"
+};
+
+/* ============ Variantes: ejercicio propuesto vs homólogo Panatta ============ */
+/* a = versión propuesta (libre) · b = máquina Panatta equivalente */
+const VA = {
+ "Press banca":                    {a:"Press banca (barra)",          b:"Chest Press"},
+ "Remo con barra":                 {a:"Remo con barra",               b:"Pulley Row (polea)"},
+ "Press militar":                  {a:"Press militar (barra)",        b:"Shoulder Press"},
+ "Jalón al pecho / Dominadas":     {a:"Dominadas",                    b:"Lat Machine"},
+ "Curl de bíceps con barra":       {a:"Curl con barra",               b:"Curling Machine"},
+ "Aperturas (mancuerna o cable)":  {a:"Aperturas (mancuerna/cable)",  b:"Pec-deck"},
+ "Sentadilla":                     {a:"Sentadilla (rack)",            b:"Multipower (Smith)"},
+ "Peso muerto rumano":             {a:"PM rumano (barra)",            b:"RDL en Multipower"},
+ "Gemelo de pie":                  {a:"Gemelo de pie (libre)",        b:"Standing Calf"},
+ "Rueda abdominal / crunch en polea":{a:"Rueda abdominal",            b:"Dual Abdominal"},
+ "Press inclinado con mancuernas": {a:"Press inclinado (mancuernas)", b:"Chest Press inclinado"},
+ "Fondos en paralelas":            {a:"Fondos en paralelas",          b:"Dip Machine"},
+ "Elevaciones laterales":          {a:"Laterales (mancuernas)",       b:"Lateral Deltoids ⭐"},
+ "Facepull / pájaros":             {a:"Facepull (polea)",             b:"Super Peck Back"},
+ "Curl inclinado / martillo":      {a:"Curl inclinado / martillo",    b:"Scott / Curling Machine"},
+ "Peso muerto / Hip thrust":       {a:"Peso muerto (barra)",          b:"Master Gluteus ⭐"},
+ "Zancadas / sentadilla búlgara":  {a:"Zancadas / búlgara",           b:"Búlgara en Multipower"},
+ "Extensión de tríceps en polea":  {a:"Polea (cuerda)",               b:"Triceps Machine"}
+};
+
+/* ============ Estado y persistencia (localStorage) ============ */
+const STORAGE_KEY = 'gym-data-v3';
+let currentDay = 0;
+let done = {};      // series y calentamiento marcados: d1-0-0, w-d1-0 ...
+let history = {};   // { "2026-07-12": { dayId:"d1", label:"Torso F", setsDone:5, setsTotal:22, warmDone:5, warmTotal:5 } }
+let variant = {};   // elección libre/Panatta por ejercicio: { "v-d1-0": "b" } — 'a' propuesto, 'b' Panatta
+
+function todayKey(d = new Date()){
+  return d.toLocaleDateString('sv-SE'); // formato YYYY-MM-DD estable
+}
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      done = parsed.done || {};
+      history = parsed.history || {};
+      variant = parsed.variant || {};
+    }
+  }catch(e){ done = {}; history = {}; variant = {}; }
+}
+function saveState(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify({done, history, variant})); }
+  catch(e){ console.warn('No se pudo guardar en localStorage', e); }
+}
+
+function logToday(){
+  const d = DAYS[currentDay];
+  let setsTotal=0, setsDone=0;
+  d.ex.forEach((e,ei)=>{ setsTotal+=e.s; for(let si=0;si<e.s;si++) if(done[`${d.id}-${ei}-${si}`]) setsDone++; });
+  let warmTotal=d.warm.length, warmDone=0;
+  d.warm.forEach((_,wi)=>{ if(done[`w-${d.id}-${wi}`]) warmDone++; });
+  if(setsDone>0 || warmDone>0){
+    history[todayKey()] = { dayId:d.id, label:d.tab, setsDone, setsTotal, warmDone, warmTotal };
+  } else {
+    delete history[todayKey()];
+  }
+}
+
+/* ============ Render ============ */
+const tabsEl = document.getElementById('tabs');
+const contentEl = document.getElementById('content');
+
+function applyDayColors(){
+  const [c1,c2] = DAYS[currentDay].c;
+  document.documentElement.style.setProperty('--day', c1);
+  document.documentElement.style.setProperty('--day-2', c2);
+}
+
+function renderTabs(){
+  tabsEl.innerHTML = DAYS.map((d,i)=>`
+    <button class="tab ${i===currentDay?'active':''}" style="--tc:${d.c[0]};--tc2:${d.c[1]}" role="tab" aria-selected="${i===currentDay}" data-i="${i}">
+      <div class="d">${d.tab}</div><div class="l">${d.label}</div>
+    </button>`).join('');
+  tabsEl.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{currentDay=+t.dataset.i;render();}));
+}
+
+function renderDay(){
+  const d = DAYS[currentDay];
+  document.getElementById('dayTitle').textContent = d.title;
+  document.getElementById('dayMeta').textContent = d.meta;
+
+  /* calentamiento */
+  const wItems = d.warm.map((w,wi)=>{
+    const k = `w-${d.id}-${wi}`;
+    return `<div class="witem">
+      <button class="wcheck ${done[k]?'done':''}" data-k="${k}" aria-label="${w.n}">✓</button>
+      <div class="wname">${w.n}<small>${w.d}</small></div>
+    </div>`;
+  }).join('');
+  const wDone = d.warm.filter((_,wi)=>done[`w-${d.id}-${wi}`]).length;
+
+  let html = `
+  <div class="donebanner" id="doneBanner">💪 ¡Sesión completada! A comer proteína</div>`;
+  if(d.warm.length){
+    html += `
+  <div class="warm ${wDone<d.warm.length?'open':''}" id="warmBox">
+    <div class="warm-head" id="warmHead">
+      <span class="ico">🔥</span>
+      <span class="t">Calentamiento</span>
+      <span class="m">${wDone}/${d.warm.length} · ~8-10 min</span>
+      <span class="caret">▼</span>
+    </div>
+    <div class="warm-list">${wItems}</div>
+  </div>`;
+  }
+
+  html += d.ex.map((e,ei)=>{
+    const svg = bodySVG(e.view, e.p, e.sec);
+    const setsDone = Array.from({length:e.s},(_,si)=>done[`${d.id}-${ei}-${si}`]).filter(Boolean).length;
+    const sets = Array.from({length:e.s},(_,si)=>{
+      const k = `${d.id}-${ei}-${si}`;
+      return `<button class="set-dot ${done[k]?'done':''}" data-k="${k}" aria-label="Serie ${si+1}">${done[k]?'✓':'S'+(si+1)}</button>`;
+    }).join('');
+    return `
+    <div class="card ${setsDone===e.s?'completed':''}">
+      <div class="card-top" data-toggle="${ei}">
+        <div class="fig">${svg}<div class="vlabel">${e.view==='front'?'Vista frontal':'Vista posterior'}</div></div>
+        <div class="info">
+          <div class="num">EJERCICIO ${String(ei+1).padStart(2,'0')}<span class="caret">▼</span></div>
+          <div class="ex-name" data-name="${ei}">${VA[e.n] ? VA[e.n][variant[`v-${d.id}-${ei}`]==='b'?'b':'a'] : e.n}</div>
+          <div class="ex-target">${e.tg}</div>
+          ${VA[e.n] ? `<div class="varsel" data-ei="${ei}">
+            <button class="varbtn ${variant[`v-${d.id}-${ei}`]!=='b'?'sel':''}" data-vk="v-${d.id}-${ei}" data-v="a" data-ei="${ei}">🏋️ ${VA[e.n].a}</button>
+            <button class="varbtn ${variant[`v-${d.id}-${ei}`]==='b'?'sel':''}" data-vk="v-${d.id}-${ei}" data-v="b" data-ei="${ei}">⚙️ ${VA[e.n].b}</button>
+          </div>` : (MAQ[e.n]?`<div class="mach">⚙️ ${MAQ[e.n]}</div>`:'')}
+          <div class="scheme">
+            <span class="chip">${e.s} × ${e.r}</span>
+            <span class="chip rest">⏱ Descanso ${e.rest}</span>
+          </div>
+        </div>
+      </div>
+      <div class="sets">${sets}</div>
+      <div class="tech">${e.t}</div>
+    </div>`;
+  }).join('');
+  contentEl.innerHTML = html;
+
+  const wh = document.getElementById('warmHead');
+  if(wh) wh.addEventListener('click',()=>{
+    document.getElementById('warmBox').classList.toggle('open');
+  });
+  contentEl.querySelectorAll('.wcheck').forEach(b=>{
+    b.addEventListener('click',ev=>{
+      ev.stopPropagation();
+      const k=b.dataset.k; done[k]=!done[k];
+      b.classList.toggle('done',done[k]);
+      logToday(); saveState(); updateProgress(); renderWeek();
+    });
+  });
+  contentEl.querySelectorAll('.card-top').forEach(el=>{
+    el.addEventListener('click',()=>el.closest('.card').classList.toggle('open'));
+  });
+  contentEl.querySelectorAll('.varbtn').forEach(b=>{
+    b.addEventListener('click',ev=>{
+      ev.stopPropagation();
+      const vk = b.dataset.vk, ei = +b.dataset.ei;
+      variant[vk] = b.dataset.v;
+      saveState();
+      const d = DAYS[currentDay], e = d.ex[ei];
+      const sel = b.closest('.varsel');
+      sel.querySelectorAll('.varbtn').forEach(x=>x.classList.toggle('sel', x===b));
+      const nameEl = contentEl.querySelector(`.ex-name[data-name="${ei}"]`);
+      if(nameEl && VA[e.n]) nameEl.textContent = VA[e.n][variant[vk]==='b'?'b':'a'];
+    });
+  });
+  contentEl.querySelectorAll('.set-dot').forEach(b=>{
+    b.addEventListener('click',ev=>{
+      ev.stopPropagation();
+      const k=b.dataset.k; done[k]=!done[k];
+      b.classList.toggle('done',done[k]);
+      b.textContent = done[k] ? '✓' : 'S'+(+k.split('-')[2]+1);
+      const card = b.closest('.card');
+      const all = [...card.querySelectorAll('.set-dot')].every(x=>x.classList.contains('done'));
+      card.classList.toggle('completed', all);
+      logToday(); updateProgress(); saveState(); renderWeek();
+    });
+  });
+  updateProgress();
+}
+
+function weekDates(){
+  const now = new Date();
+  const dow = (now.getDay()+6)%7; // 0=lunes
+  const monday = new Date(now); monday.setDate(now.getDate()-dow);
+  return Array.from({length:7},(_,i)=>{ const d=new Date(monday); d.setDate(monday.getDate()+i); return d; });
+}
+const DIA_LETRA = ['L','M','X','J','V','S','D'];
+function renderWeek(){
+  const box = document.getElementById('weekStrip');
+  if(!box) return;
+  const dates = weekDates();
+  const todayStr = todayKey();
+  box.innerHTML = dates.map(d=>{
+    const key = todayKey(d);
+    const h = history[key];
+    const isToday = key===todayStr;
+    const dayDef = h ? DAYS.find(x=>x.id===h.dayId) : null;
+    const pct = h ? Math.round(((h.setsDone+h.warmDone)/(h.setsTotal+h.warmTotal||1))*100) : 0;
+    const col = dayDef ? dayDef.c[0] : null;
+    return `<div class="wd ${isToday?'today':''}">
+      <div class="wd-dot" style="${h?`background:linear-gradient(135deg,${dayDef.c[0]},${dayDef.c[1]});color:#0B0D12`:''}">${h?h.label:''}</div>
+      <div class="wd-l">${DIA_LETRA[(d.getDay()+6)%7]}</div>
+    </div>`;
+  }).join('');
+  /* resumen de la semana */
+  const doneDays = dates.filter(d=>history[todayKey(d)]).length;
+  const sumSets = dates.reduce((a,d)=>{const h=history[todayKey(d)]; return a+(h?h.setsDone:0);},0);
+  document.getElementById('weekSummary').textContent = `${doneDays} sesión${doneDays===1?'':'es'} · ${sumSets} series esta semana`;
+}
+
+function updateProgress(){
+  const d = DAYS[currentDay];
+  let total=0, ok=0;
+  d.ex.forEach((e,ei)=>{ total+=e.s; for(let si=0;si<e.s;si++) if(done[`${d.id}-${ei}-${si}`]) ok++; });
+  document.getElementById('progress').textContent = `${ok} / ${total}`;
+  document.getElementById('barFill').style.width = total? (ok/total*100)+'%' : '0%';
+  const banner = document.getElementById('doneBanner');
+  if(banner) banner.classList.toggle('show', total>0 && ok===total);
+  /* actualizar contador de calentamiento */
+  const wDone = d.warm.filter((_,wi)=>done[`w-${d.id}-${wi}`]).length;
+  const m = document.querySelector('#warmHead .m');
+  if(m) m.textContent = `${wDone}/${d.warm.length} · ~8-10 min`;
+}
+
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  const d = DAYS[currentDay];
+  d.ex.forEach((e,ei)=>{ for(let si=0;si<e.s;si++) delete done[`${d.id}-${ei}-${si}`]; });
+  d.warm.forEach((_,wi)=>delete done[`w-${d.id}-${wi}`]);
+  delete history[todayKey()];
+  saveState(); render();
+});
+
+function render(){ applyDayColors(); renderTabs(); renderDay(); renderWeek(); }
+
+/* ---- Copia de seguridad: exportar ---- */
+document.getElementById('backupBtn').addEventListener('click',()=>{
+  const data = JSON.stringify({done, history, variant, fecha:new Date().toISOString()}, null, 2);
+  const blob = new Blob([data], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `entreno-backup-${todayKey()}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+/* ---- Copia de seguridad: importar ---- */
+document.getElementById('restoreBtn').addEventListener('click',()=>{
+  document.getElementById('restoreFile').click();
+});
+document.getElementById('restoreFile').addEventListener('change',ev=>{
+  const file = ev.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e=>{
+    try{
+      const parsed = JSON.parse(e.target.result);
+      if(parsed.done) done = parsed.done;
+      if(parsed.history) history = parsed.history;
+      if(parsed.variant) variant = parsed.variant;
+      saveState(); render();
+      alert('✅ Copia restaurada correctamente');
+    }catch(err){ alert('❌ El archivo no es válido'); }
+  };
+  reader.readAsText(file);
+});
+
+/* ---- Comprobar que localStorage persiste de verdad ---- */
+function checkStorage(){
+  try{
+    localStorage.setItem('__test__','1');
+    localStorage.removeItem('__test__');
+  }catch(e){
+    const w = document.createElement('div');
+    w.style.cssText='background:#FF3D5A;color:#0B0D12;padding:10px 14px;border-radius:12px;font-size:12px;font-weight:600;margin:10px 0';
+    w.textContent='⚠️ Este navegador está bloqueando el guardado de datos. Revisa que no estés en modo incógnito y que no borre datos al cerrar. Usa el botón «Copia» para no perder tu progreso.';
+    document.body.insertBefore(w, document.body.firstChild);
+  }
+}
+
+loadState();
+checkStorage();
+render();
+</script>
+</body>
+</html>
