@@ -1,0 +1,10 @@
+Dibujos en blanco y negro: adaptados (recoloreados, recortados y convertidos a WebP) de
+Workout Guide, de Bryl Lim (https://github.com/bryllim/workout-guide), a partir de
+Everkinetic (https://github.com/everkinetic/data).
+Licencia CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+Las adaptaciones se distribuyen con la misma licencia.
+
+Imagenes en color: proceden del PDF "Rutina mensual Upper / Lower" del propietario de la app.
+Generadas con IA (Gemini) para esta app: hip-thrust, bulgara, remo-alto, press-inclinado-mancuernas, press-hombros,
+curl-polea, triceps-polea, gemelos-sentado, extension-cadera, crunch, crunch-a, crunch-b y
+las del calentamiento (cal-*), salvo cal-escapulas.

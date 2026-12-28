@@ -1,7 +1,7 @@
 {
-  "name": "Entreno · Full Body",
+  "name": "Entreno",
   "short_name": "Entreno",
-  "description": "Rutina Full Body de 4 días con registro de cargas, historial y hábitos.",
+  "description": "Rutina de torso y pierna, 4 días por semana, con imágenes y registro de pesos.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
@@ -13,5 +13,10 @@
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "categories": ["fitness", "health"],
+  "shortcuts": [
+    { "name": "Tu progreso", "url": "./#pesos" },
+    { "name": "Tus medidas", "url": "./#medidas" }
   ]
 }
