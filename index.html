@@ -70,7 +70,9 @@
   .do{font-size:1.1875rem;margin-top:5px}
   .do b{font-weight:700}
   .how{color:var(--muted);margin-top:2px;font-size:0.9375rem}
-  .warm{margin-top:8px;font-size:0.9375rem;background:var(--panel);border-radius:12px;padding:8px 12px}
+  .warm{display:grid;grid-template-columns:1fr 5.4rem;align-items:center;gap:10px;margin-top:10px;background:var(--panel);border-radius:12px;padding:10px 10px 10px 12px;font-size:.9375rem}
+  .warm b{display:block;font-size:1rem}
+  .warm.on .chk{background:var(--ok);border-color:var(--ok);color:var(--ok-ink)}
   .last{margin-top:8px;font-size:0.9375rem;color:var(--muted)}
   .last b{color:var(--text);font-weight:600}
   .tip{color:var(--warn);font-weight:600}
@@ -105,7 +107,7 @@
 
   /* botón fijo */
   .bar{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(transparent,var(--bg) 22%);padding:22px 16px max(14px,env(safe-area-inset-bottom))}
-  .bar>div{max-width:528px;margin:0 auto;display:flex;gap:10px}
+  .bar>div:last-child{max-width:528px;margin:0 auto;display:flex;gap:10px}
   .go{flex:1;min-height:58px;border-radius:16px;background:var(--acc);color:var(--acc-ink);font-size:1.125rem;font-weight:700;line-height:1.2;padding:6px 14px}
   .go small{display:block;font-size:0.8125rem;font-weight:600}
   .go.soft{background:var(--panel-2);color:var(--text)}
@@ -158,11 +160,25 @@
   .acc{background:var(--acc);color:var(--acc-ink);flex:1}
   .lk{color:var(--text);font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 4px}
   .box .acts{margin-top:12px}
-  .eje{display:flex;justify-content:space-between;color:var(--muted);font-size:.8125rem;margin:2px 0 10px}
+  .eje{display:flex;justify-content:space-between;gap:14px;color:var(--muted);font-size:.8125rem;margin:2px 0 10px}
+  .eje span+span{text-align:right}
   .dif{min-width:84px;text-align:right}
   details.h .t small{display:block;font-weight:400;font-size:.875rem}
   details.h summary>.t:first-child{padding-left:8px}
+  .pr{width:76px;height:6px;border-radius:3px;background:var(--panel-2);overflow:hidden;flex:none}
+  .pr i{display:block;height:100%;background:var(--ok);border-radius:3px}
   .set.f{grid-template-columns:5rem 1fr}
+  .rir{max-width:528px;margin:0 auto 8px;display:flex;align-items:center;gap:6px;background:var(--panel);border-radius:14px;padding:6px 6px 6px 12px;font-size:.875rem;color:var(--muted);line-height:1.2}
+  .rir span{flex:1}
+  .rir button{width:46px;height:46px;flex:none;border-radius:11px;background:var(--panel-2);font-weight:700;color:var(--text)}
+  .rir button[aria-pressed=true]{background:var(--ok);color:var(--ok-ink)}
+  .est{font-weight:600;font-size:.875rem;color:var(--muted)}
+  .est.up{color:var(--ok)} .est.pa{color:var(--warn)}
+  .tr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+  .tr>div{background:var(--panel);border-radius:14px;padding:10px 6px;text-align:center;font-size:.8125rem;color:var(--muted);line-height:1.3}
+  .tr b{display:block;font-size:1.25rem;color:var(--text)}
+  .gr{margin:6px 0 4px}
+  .gr>b{font-size:.875rem}
   .campo{height:48px;width:100%;min-width:0;border-radius:12px;background:var(--bg);border:1px solid #737B8A;padding:0 12px;color:var(--text);font:inherit;color-scheme:dark}
   button{touch-action:manipulation;transition:background-color .15s,transform .1s}
   .go:active,.chk:active,.sec:active,.day:active,.altb:active{transform:scale(.98);filter:brightness(.92)}
@@ -183,8 +199,10 @@
 <script>
 'use strict';
 /* =====================================================================
-   RUTINA: la del PDF «Rutina mensual Upper / Lower» (dic. 2026), tal cual:
-   mismos ejercicios, orden, series, repeticiones y descansos.
+   RUTINA: la del PDF «Rutina mensual Upper / Lower» (dic. 2026) con los
+   cambios del 29/12/2026: 78 series a la semana (antes 72).
+   La sentadilla búlgara y el hip thrust ya no están en la rutina, pero
+   siguen aquí para que se vea su historial.
    k   = clave del registro de pesos (se conservan las de la versión
          anterior para no perder el historial)
    st  = salto de peso en kg (2 = mancuernas) · t = técnica
@@ -219,6 +237,9 @@ const EX = {
  'pec-deck':{n:'Aperturas de pecho en máquina',m:'Pecho',k:'Pec Deck|b',mov:1,
    t:'Codos un poco doblados. Junta los brazos delante apretando el pecho y abre despacio, sin forzar el hombro.',
    alt:[{id:'cruce',n:'Cruce de poleas',k:'Aperturas en poleas|a',i:'alt-cruce',t:'Poleas arriba, un pie adelantado. Junta las manos delante con los codos un poco doblados y abre despacio.'}]},
+ 'zancada-multipower':{n:'Zancada atrás en multipower',m:'Muslo y glúteo',k:'Zancada atrás en multipower|x',mov:1,lado:'pierna',
+   t:'Barra sobre la parte alta de la espalda, no en el cuello, y topes de seguridad puestos. Da un paso atrás, baja recto hasta casi tocar el suelo con la rodilla y sube empujando con la pierna de delante, sin levantar su talón. Haz una pierna, luego la otra, y descansa.',
+   alt:[{id:'zancada',n:'Zancada con mancuernas, sin banco',k:'Zancada estática|x',i:'alt-zancada',st:2,lado:'pierna',t:'Un pie delante y otro detrás, sin moverlos del sitio. Baja recto y empuja con la pierna de delante.'}]},
  'bulgara':{n:'Sentadilla búlgara',m:'Muslo y glúteo',k:'Sentadilla búlgara|a',mov:1,lado:'pierna',st:2,
    t:'Un pie atrás sobre el banco y una mancuerna en cada mano. Pon el pie de delante lejos del banco, para que el talón no se levante. Baja recto y empuja con esa pierna. Haz una pierna, luego la otra, y descansa. Empieza por la más débil.',
    alt:[{id:'zancada',n:'Zancada con mancuernas, sin banco',k:'Zancada estática|x',i:'alt-zancada',st:2,lado:'pierna',t:'Un pie delante y otro detrás, sin moverlos del sitio. Baja recto y empuja con la pierna de delante.'}]},
@@ -264,41 +285,48 @@ const EX = {
    t:'Baja el talón todo lo que puedas, para un momento abajo y sube. Recorrido amplio, sin rebotar.',
    alt:[{id:'prensa',n:'Gemelos en la prensa de piernas',k:'Gemelos en prensa|x',i:'alt-gemelo-prensa',t:'Apoya solo la punta de los pies en el borde de abajo. Rodillas casi rectas. No quites los seguros.'}]}
 };
-/* [ejercicio, series, repeticiones mín, máx, descanso en segundos] · w3 = ejercicio que lleva 3 series de calentamiento */
+/* [ejercicio, series, repeticiones mín, máx, descanso en segundos] · cal = calentamiento necesario, op = opcional, w2 = lleva 2 series de calentamiento */
 const DAYS = [
- {id:'t1',n:1,t:'Torso',wd:'Mar',dia:'martes',min:75,w3:['press-horizontal'],ex:[
+ {id:'t1',n:1,t:'Torso',min:85,cal:['dominadas','press-horizontal'],op:['press-inclinado-mancuernas'],w2:['press-horizontal'],ex:[            // Upper B · 23 series
    ['dominadas',3,4,6,180],['press-horizontal',3,6,10,150],['remo-alto',3,8,12,150],['press-inclinado-mancuernas',3,8,12,150],
-   ['press-hombros',2,8,12,120],['laterales',2,12,20,90],['curl-polea',2,10,15,90],['triceps-polea',2,10,15,90]]},
- {id:'p1',n:2,t:'Pierna',wd:'Mié',dia:'miércoles',min:60,w3:[],ex:[
-   ['bulgara',3,8,12,150],['hip-thrust',2,8,12,150],['curl-femoral',3,10,15,90],['extension-cuadriceps',2,12,15,90],
-   ['gemelos-sentado',3,12,20,90],['crunch',2,12,20,90]]},
- {id:'t2',n:3,t:'Torso',wd:'Sáb',dia:'sábado',min:75,w3:['press-inclinado'],ex:[
+   ['press-hombros',2,8,12,120],['laterales',3,12,20,90],['pajaros',2,12,20,90],['curl-polea',2,10,15,90],['triceps-polea',2,10,15,90]]},
+ {id:'p1',n:2,t:'Pierna',min:55,cal:['zancada-multipower'],op:['extension-cadera','curl-femoral'],w2:[],ex:[                          // Lower B · 16 series
+   ['zancada-multipower',3,8,12,150],['extension-cadera',2,10,15,120],['curl-femoral',3,10,15,90],['extension-cuadriceps',2,12,15,90],
+   ['gemelos-sentado',4,12,20,90],['crunch',2,12,20,90]]},
+ {id:'t2',n:3,t:'Torso',min:80,cal:['press-inclinado','dominadas'],op:[],w2:['press-inclinado'],ex:[             // Upper A · 21 series
    ['press-inclinado',3,6,10,150],['dominadas',3,5,8,180],['press-horizontal',2,8,12,150],['remo',2,8,12,150],['pec-deck',2,12,15,90],
-   ['laterales',2,12,20,90],['pajaros',2,12,20,90],['curl-predicador',2,10,15,90],['triceps-cabeza',2,10,15,90]]},
- {id:'p2',n:4,t:'Pierna',wd:'Dom',dia:'domingo',min:70,w3:['hack'],ex:[
-   ['hack',3,8,12,180],['prensa',2,10,15,150],['extension-cadera',2,10,15,120],['curl-femoral',3,10,15,90],
-   ['extension-cuadriceps',2,12,15,90],['gemelos-pie',3,10,15,90],['crunch',2,12,20,90]]}
+   ['laterales',3,12,20,90],['pajaros',2,12,20,90],['curl-predicador',2,10,15,90],['triceps-cabeza',2,10,15,90]]},
+ {id:'p2',n:4,t:'Pierna',min:65,cal:['hack'],op:['extension-cadera','curl-femoral','gemelos-pie'],w2:['hack'],ex:[                      // Lower A · 18 series
+   ['hack',3,8,12,180],['prensa',2,10,15,150],['extension-cadera',2,10,15,120],['extension-cuadriceps',2,12,15,90],
+   ['curl-femoral',3,10,15,90],['gemelos-pie',4,10,15,90],['crunch',2,12,20,90]]}
 ];
-/* Calentamiento general (PDF, pág. 6): 3 min de cardio suave + 2 min moviendo la zona del día */
-const CAL = {
- Torso:[['cal-bici','3 minutos de bici, remo o cinta','A un ritmo en el que puedas hablar.'],
-        ['cal-brazos','10 círculos grandes con los brazos','Hacia delante y otros 10 hacia atrás.'],
-        ['cal-goma','15 aperturas con goma','Brazos estirados al frente, ábrelos hasta el pecho. Sin goma, haz el mismo gesto.'],
-        ['cal-gato','8 veces arquear y redondear la espalda','A cuatro patas, despacio.']],
- Pierna:[['cal-bici','3 minutos de bici, remo o cinta','A un ritmo en el que puedas hablar.'],
-        ['cal-pierna','10 balanceos con cada pierna','Agárrate a algo y muévela adelante y atrás.'],
-        ['cal-sentadilla','10 sentadillas sin peso','Baja despacio y sin levantar los talones.'],
-        ['cal-puente','10 subidas de cadera en el suelo','Aprieta el glúteo un segundo arriba.']]
-};
-/* Series suaves justo antes de cada ejercicio (PDF, pág. 6): [parte del peso de trabajo, repeticiones] o texto */
+/* Músculos de cada ejercicio, contados como en la tabla del PDF (pág. 8). El glúteo comparte series con el resto de la pierna. */
+/* cuarto dato: ejercicios donde ese músculo ayuda (series compartidas; se enseñan aparte y no suman) */
+const EMP = ['press-horizontal','press-inclinado','press-inclinado-mancuernas'];
+const MUSC = [
+ ['Pecho',['press-horizontal','press-inclinado','press-inclinado-mancuernas','pec-deck']],
+ ['Espalda',['dominadas','remo','remo-alto']],
+ ['Hombro, por fuera',['laterales']],['Hombro, por detrás',['pajaros'],0,['remo','remo-alto']],['Hombro, por delante',['press-hombros'],0,EMP],
+ ['Bíceps',['curl-polea','curl-predicador'],0,['dominadas','remo','remo-alto']],['Tríceps',['triceps-polea','triceps-cabeza'],0,[...EMP,'press-hombros']],
+ ['Muslo, por delante',['hack','prensa','zancada-multipower','bulgara','extension-cuadriceps']],
+ ['Muslo, por detrás',['curl-femoral','extension-cadera']],
+ ['Glúteo',['hack','prensa','zancada-multipower','bulgara','extension-cadera','hip-thrust'],1],
+ ['Gemelos',['gemelos-pie','gemelos-sentado']],['Abdomen',['crunch']]
+];
+/* Calentamiento en la propia máquina, sin pantalla aparte: series suaves justo antes del ejercicio.
+   [parte del peso de trabajo, repeticiones] o texto. Los w2 (primer press y hack) llevan dos series. */
 const SUAVE = {
- 'dominadas':'colgado con los brazos rectos, baja los hombros alejándolos de las orejas, 6-8 veces. Luego, 3-5 dominadas fáciles con ayuda.',
+ 'dominadas':'8 dominadas fáciles en la máquina con ayuda, o 8 repeticiones en el jalón con poco peso.',
  'press-horizontal':[.6,8],'press-inclinado':[.6,8],'press-inclinado-mancuernas':[.6,8],'press-hombros':[.6,8],
  'remo':[.6,8],'remo-alto':[.6,8],'hack':[.6,8],'prensa':[.6,8],'hip-thrust':[.55,8],'curl-femoral':[.5,10],
- 'gemelos-pie':[.5,10],'gemelos-sentado':[.5,10],
- 'bulgara':'1 o 2 series de 8 con cada pierna, primero sin peso y luego con poco.',
+ 'gemelos-pie':[.5,10],'gemelos-sentado':[.5,10],'extension-cuadriceps':[.5,10],'pec-deck':[.5,10],
+ 'zancada-multipower':'8 con cada pierna, con la barra sola. Si vas a cargar mucho más, otras 5 con poco peso.',
  'extension-cadera':'4-8 repeticiones sin peso.'
 };
+/* Solo hace falta calentar el primer empuje, el primer tirón y el primer ejercicio de pierna (`cal` de cada día).
+   Si cambias el orden, lo pide también el que hagas primero de su grupo. */
+const GRUPO = [['press-horizontal','press-inclinado','press-inclinado-mancuernas','press-hombros','pec-deck'],['dominadas','remo','remo-alto'],
+ ['hack','prensa','zancada-multipower','extension-cadera','curl-femoral','extension-cuadriceps','gemelos-pie','gemelos-sentado']];
 const PAUSA = {90:'1:30',120:'2:00',150:'2:30',180:'3:00'};
 
 /* ============ Utilidades ============ */
@@ -338,7 +366,8 @@ function clean(){
     if(!Array.isArray(a)){ delete S.logs[k]; continue; }
     S.logs[k] = a.filter(e=>isObj(e)&&isD(e.d)&&Array.isArray(e.s)).map(e=>({d:e.d,...(/^\d+-\d+$/.test(e.g||'')?{g:e.g}:{}),...(DAYS.some(d=>d.id===e.id)?{id:e.id}:{}),...(e.l?{l:1}:{}),s:e.s.slice(0,12).map(p=>{
       const kg = Array.isArray(p)&&p[0]!=null ? parse(p[0]) : null, r = Array.isArray(p)&&p[1]!=null ? parse(p[1]) : null;
-      return [kg, r==null||r<0||r>200 ? null : Math.round(r)]; })})).sort(porFecha);
+      const q = r==null||r<0||r>200 ? null : Math.round(r);
+      return q && Number.isInteger(p[2])&&p[2]>=0&&p[2]<=3 ? [kg,q,p[2]] : [kg,q]; })})).sort(porFecha);
     if(!S.logs[k].length) delete S.logs[k];
   }
   if(!isObj(S.notes)) S.notes = {};
@@ -353,14 +382,14 @@ function clean(){
   const v = isObj(S.v5) ? S.v5 : null;
   if(v){
     if(!Array.isArray(v.fin)) v.fin = [];
-    v.fin = v.fin.filter(f=>isObj(f)&&isD(f.d)&&DAYS.some(d=>d.id===f.id)).map(f=>({d:f.d,id:f.id,n:Number.isInteger(f.n)?f.n:0,...(f.m>0&&f.m<600?{m:Math.round(f.m)}:{}),...(f.l?{l:1}:{})})).sort(porFecha).slice(-600);
+    v.fin = v.fin.filter(f=>isObj(f)&&isD(f.d)&&DAYS.some(d=>d.id===f.id)).map(f=>({d:f.d,id:f.id,n:Number.isInteger(f.n)?f.n:0,...(f.m>0&&f.m<600?{m:Math.round(f.m)}:{}),...(f.l?{l:1}:{}),...(f.o>0&&f.o<100?{o:Math.round(f.o)}:{}),...(isObj(f.x)?{x:Object.fromEntries(Object.keys(EX).filter(k=>Number.isInteger(f.x[k])&&f.x[k]>0&&f.x[k]<13).map(k=>[k,f.x[k]]))}:{})})).sort(porFecha).slice(-3000);
     if(!isObj(v.open)) v.open = {};
     if(Array.isArray(v.med)) v.med = medClean(v.med);
     for(const id of Object.keys(v.open)){
       const o = v.open[id];
       if(!DAYS.some(d=>d.id===id) || !isObj(o) || !Number.isFinite(o.t)){ delete v.open[id]; continue; }
       if(!isD(o.d)) o.d = today(new Date(o.t));
-      if(!isObj(o.sets)) o.sets = {}; if(!isObj(o.alt)) o.alt = {};
+      if(!isObj(o.sets)) o.sets = {}; if(!isObj(o.alt)) o.alt = {}; if(o.w&&!isObj(o.w)) delete o.w;
       for(const x of Object.keys(o.sets)) if(!Array.isArray(o.sets[x])) delete o.sets[x];
     }
     if(!v.pdf){ v.suave = 0; v.open = {}; v.pdf = 1; }   // cambio a la rutina del PDF: series completas
@@ -388,12 +417,22 @@ function load(){
 }
 /* la versión antigua borra lo que no conoce: se añade a lo bueno solo lo que tenga de más */
 function une(bueno,otro){
-  if(isObj(otro.logs)&&isObj(bueno.logs)) for(const k of Object.keys(otro.logs)) if(Array.isArray(otro.logs[k])){ const a = bueno.logs[k]||[]; bueno.logs[k] = a.concat(otro.logs[k].filter(e=>isObj(e)&&!a.some(o=>o.d===e.d))); }
+  if(isObj(otro.logs)&&isObj(bueno.logs)) for(const k of Object.keys(otro.logs)) if(Array.isArray(otro.logs[k])){ const a = bueno.logs[k]||[]; bueno.logs[k] = a.concat(otro.logs[k].filter(e=>isObj(e)&&!a.some(o=>o.d===e.d&&(!o.id||!e.id||o.id===e.id)))); }
   return bueno;
+}
+/* una pestaña abierta con la versión de diciembre borra el detalle de series y el esfuerzo: se recuperan de lo que había aquí */
+function conserva(n,v){
+  const G = Array.isArray(n.v5.fin)?n.v5.fin:[], par = v.v5.fin.filter(f=>f.x).map(f=>[f,G.find(g=>isObj(g)&&g.d===f.d&&g.id===f.id)]).filter(p=>p[1]&&!p[1].x);
+  if(!par.length) return n;
+  par.forEach(([f,g])=>{ if(g.n===f.n){ g.x = f.x; if(f.o) g.o = f.o; } });
+  if(isObj(n.logs)) for(const k of Object.keys(v.logs)) if(Array.isArray(n.logs[k])) v.logs[k].forEach(e=>{
+    const q = n.logs[k].find(o=>isObj(o)&&o.d===e.d&&o.id===e.id); if(!q||!Array.isArray(q.s)) return;
+    e.s.forEach((p,i)=>{ const z=q.s[i]; if(p[2]!=null&&Array.isArray(z)&&z[0]===p[0]&&z[1]===p[1]&&z[2]==null) z[2]=p[2]; }); });
+  return n;
 }
 /* otra pestaña ha guardado cambios: se cogen, sin perder los entrenos si la otra era una versión antigua */
 function reload_(raw){
-  try{ const n = JSON.parse(raw); if(!isObj(n)) return; S = isObj(n.v5) ? n : une(S,n); }catch(_){ return save(); }
+  try{ const n = JSON.parse(raw); if(!isObj(n)) return; S = isObj(n.v5) ? conserva(n,S) : une(S,n); }catch(_){ return save(); }
   clean(); sweep(); vaciar(); save();
 }
 function save(){ const j = JSON.stringify(S); if(LS.set(KEY,j)) saved = j; else toast('No se pudo guardar: este navegador no deja o no queda espacio',6000); }
@@ -407,7 +446,7 @@ const hechoHoy = id => !open_(id) && S.v5.fin.some(f=>f.id===id&&f.d===today());
 function touch(id){
   if(hechoHoy(id)) reabrir(id,today());
   const o = S.v5.open[id] || (S.v5.open[id]={t:0,i:Date.now(),d:today(),sets:{},alt:{},...(S.v5.suave>0?{l:1}:{})});
-  if(!o.re && !total(id)[0]) o.d = today();
+  if(!o.re && !total(id)[0]){ o.d = today(); if(!o.w||!Object.keys(o.w).length) o.i = Date.now(); }   // el tiempo cuenta desde lo primero que marcas
   o.t = Date.now(); delete S.v5.aviso; return o;
 }
 const nSets = (row,id) => light(id) ? Math.max(1,row[1]-1) : row[1];
@@ -427,24 +466,38 @@ function sweep(){
   }
   return c;
 }
+/* series hechas de cada ejercicio; al corregir un entreno antiguo se guardan también los que ya no están en la rutina */
+function hechas(id){ const o = open_(id), x = {}; if(isObj(o.x)) for(const k of Object.keys(o.x)) if(EX[k] && Number.isInteger(o.x[k]) && !day(id).ex.some(r=>r[0]===k)) x[k] = o.x[k]; day(id).ex.forEach(r=>{ const n = doneN(id,r); if(n) x[r[0]] = n; }); return x; }
+const suma = x => Object.values(x||{}).reduce((a,b)=>a+b,0);
 function close_(id){
-  const o = open_(id), m = o.i&&!o.re ? Math.round((o.t-o.i)/6e4) : 0;
-  S.v5.fin.push({d:o.d,id,n:Math.max(total(id)[0],o.re&&Number.isInteger(o.n)?o.n:0),...(m>=5&&m<=300?{m}:o.m?{m:o.m}:{}),...(o.l?{l:1}:{})}); S.v5.fin.sort(porFecha);
+  const o = open_(id), m = o.i&&!o.re ? Math.round((o.t-o.i)/6e4) : 0, x = hechas(id), plan = o.re ? o.o : total(id)[1];
+  /* al corregir un entreno antiguo del que no se sabe el detalle, el total no baja */
+  const sabe = !o.re || !Number.isInteger(o.n) || suma(o.x)>=o.n || (o.b||0)>=o.n;
+  S.v5.fin.push({d:o.d,id,n:sabe?suma(x):Math.max(suma(x),o.n),...(m>=5&&m<=300?{m}:o.m?{m:o.m}:{}),...(o.l?{l:1}:{}),...(plan?{o:plan}:{}),x}); S.v5.fin.sort(porFecha);
   delete S.v5.open[id]; if(o.l && !o.re && S.v5.suave>0) S.v5.suave--;
 }
 /* volver a abrir un entreno ya cerrado, con sus series marcadas */
 function reabrir(id,d,o){
   const i = S.v5.fin.findIndex(f=>f.id===id&&f.d===d), f = S.v5.fin[i];
-  if(!o){ o = {sets:{},alt:{}}; day(id).ex.forEach(r=>{ const x=r[0]; for(const c of [{k:EX[x].k},...(EX[x].alt||[])]){ const e=logsOf(c.k).find(e=>e.d===d&&(!e.id||e.id===id)); if(e){ o.sets[x]=e.s.map(p=>p[1]!=null?1:0); if(c.id) o.alt[x]=c.id; break; } } }); }
+  if(!o){ o = {sets:{},alt:{}}; day(id).ex.forEach(r=>{ const x=r[0]; for(const c of [{k:EX[x].k},...(EX[x].alt||[])]){ const e=logsOf(c.k).find(e=>e.d===d&&(!e.id||e.id===id)); if(e){ o.sets[x]=e.s.map(p=>p[1]!=null?1:0); if(c.id) o.alt[x]=c.id; break; } }
+    if(f&&f.x&&f.x[x]>(o.sets[x]||[]).filter(Boolean).length) o.sets[x]=Array(f.x[x]).fill(1); }); }
   if(i>=0) S.v5.fin.splice(i,1);
-  S.v5.open[id] = {t:Date.now(),i:0,re:1,d,...(f?{m:f.m,n:f.n}:{}),...((f?f.l:o.l)?{l:1}:{}),sets:o.sets||{},alt:o.alt||{}}; delete S.v5.aviso; vaciar(); sel = id; save();
+  S.v5.open[id] = {t:Date.now(),i:0,re:1,d,...(f?{m:f.m,n:f.n,x:f.x,o:f.o}:{}),...((f?f.l:o.l)?{l:1}:{}),sets:o.sets||{},alt:o.alt||{},...(o.w?{w:o.w}:{})}; S.v5.open[id].b = total(id)[0]; delete S.v5.aviso; vaciar(); sel = id; save();
 }
-/* la que toca: la que tengas a medias o, si no, la siguiente a la última terminada */
+/* Los días de la semana los elige el usuario: solo cuenta el orden. Una vuelta son los 4 entrenos;
+   empieza otra al completarla o al repetir uno. */
+function rondas(F){
+  const R = []; for(const f of F){ const r = R[R.length-1]; if(!r||r.length===4||r.some(q=>q.id===f.id)) R.push([f]); else r.push(f); }
+  return R;
+}
+function vuelta(){ const r = rondas(S.v5.fin).pop(); return !r||r.length===4 ? [] : r.map(f=>f.id); }
+/* la que toca: la que tengas a medias o, si no, la siguiente sin hacer en esta vuelta */
 function nextId(){
   const o = Object.keys(S.v5.open).sort((a,b)=>open_(b).t-open_(a).t)[0];
   if(o) return o;
-  const l = S.v5.fin[S.v5.fin.length-1];
-  return l ? DAYS[(DAYS.findIndex(d=>d.id===l.id)+1)%4].id : 't1';
+  const l = S.v5.fin[S.v5.fin.length-1], v = vuelta(); if(!l) return 't1';
+  for(let i=DAYS.findIndex(d=>d.id===l.id)+1, n=0; n<4; i++, n++) if(!v.includes(DAYS[i%4].id)) return DAYS[i%4].id;
+  return 't1';
 }
 
 /* ============ Registro de pesos ============ */
@@ -482,31 +535,65 @@ function setsTxt(e,bw){
   if(one) return `${K(p[0])?(bw?'+':'')+K(p[0])+' kg × ':''}${p.map(q=>q[1]).join(', ')}`;
   return p.map(q=>`${K(q)?K(q)+'×':''}${q[1]}`).join(' · ');
 }
+const rirDe = e => { const p = e ? real(e) : [], u = p[p.length-1]; return u&&u[2]!=null ? u[2] : null; };   // cuántas más podías hacer en la última serie (3 = 3 o más)
+const RIR = ['0','1','2','3 o más'];
+/* repeticiones que hay que alcanzar para subir de peso: si el salto es grande, algunas más, para no quedarse por debajo del mínimo */
+function techo(c,row,kg){ return c.bw||c.inv||!kg ? row[3] : Math.max(row[3],Math.min(row[3]+5,Math.ceil(30*((kg+c.st)/kg*(1+row[2]/30)-1)-1e-6))); }
 /* todas las series al máximo de repeticiones y con el mismo peso */
 const full = (e,hi,n) => { const p = real(e); return p.length>=n && p.every(q=>q[1]>=hi&&q[0]===p[0][0]); };
 
 /* ============ Seguimiento ============
-   Marca de un día = mejor serie, kg × (1 + repeticiones/30). Solo se
-   compara el mismo ejercicio con el mismo rango de repeticiones, y sin
-   contar las semanas suaves. Los umbrales son criterio práctico. */
-const miPeso = () => { const m = S.v5.med.filter(m=>m.peso); return m.length ? m[m.length-1].peso : 80; };
+   Índice de un día = kg × (1 + repeticiones/30): `v` de la mejor serie y `m`
+   de la media de todas. Sirve para comparar un ejercicio consigo mismo, con el
+   mismo rango de repeticiones; no es una medida de músculo ni un máximo real,
+   y por eso no se enseña como kilos. Las semanas suaves no cuentan. Los
+   umbrales son criterio práctico. */
+const miPeso = d => { const m = S.v5.med.filter(m=>m.peso), a = m.filter(q=>q.d<=d); return m.length ? (a[a.length-1]||m[0]).peso : 80; };
 function marca(k,e){
-  const inv = NAMES[k]&&NAMES[k].inv, bw = BW.has(k) || inv, P = bw ? miPeso() : 0; let v = 0;
-  for(const p of real(e)){ if(p[0]==null&&!bw) continue; const kg = P + (inv?-1:1)*(p[0]||0); v = Math.max(v, kg*(1+p[1]/30)); }
-  return v>0 ? v : null;
+  const inv = NAMES[k]&&NAMES[k].inv, bw = BW.has(k) || inv, P = bw ? miPeso(e.d) : 0, a = [];
+  for(const p of real(e)){ if(p[0]==null&&!bw) continue; const v = (P + (inv?-1:1)*(p[0]||0))*(1+p[1]/30); if(v>0) a.push(v); }
+  return a.length ? {v:Math.max(...a),m:media(a)} : null;
 }
-const serie = (k,g) => logsOf(k).filter(e=>!e.l&&(e.g||'')===g).map(e=>({d:e.d,id:e.id,v:marca(k,e)})).filter(e=>e.v);
+const serie = (k,g) => logsOf(k).filter(e=>!e.l&&(e.g||'')===g).map(e=>({d:e.d,id:e.id,e,...marca(k,e)})).filter(e=>e.v);
 const series = () => Object.keys(S.logs).filter(k=>NAMES[k]).flatMap(k=>[...new Set(logsOf(k).map(e=>e.g||''))].map(g=>({k,g,a:serie(k,g)}))).filter(s=>s.a.length);
-const cambio = a => { const n = a.length>=4?2:1; return (media(a.slice(-n).map(e=>e.v))/media(a.slice(0,n).map(e=>e.v))-1)*100; };
-/* veces seguidas sin superar la marca (más de un 1 %) y durante al menos 3 semanas */
-function estancado(k,g){
-  const a = serie(k,g), n = a.length; if(n<4 || daysAgo(a[n-1].d)>21) return 0;
-  const top = Math.max(...a.map(e=>e.v)), i = a.findIndex(e=>e.v*1.01>=top), veces = n-1-i;
-  for(let j=i+1;j<n;j++) if(between(a[j-1].d,a[j].d)>=21) return 0;
-  if(veces<3 || between(a[i].d,a[n-1].d)<20 || (veces>6 && a[n-1].v<top*.95)) return 0;   // si has bajado peso a propósito, no avisa
-  return veces;
+const cambio = a => (media(a.slice(-2).map(e=>e.m))/media(a.slice(0,2).map(e=>e.m))-1)*100;
+/* cambio en % de cada ejercicio en las últimas 6 semanas: hacen falta 4 días repartidos en 18 días o más */
+const MIN_D = 4, vale = (a,dias) => a.length>=MIN_D && between(a[0].d,a[a.length-1].d)>=dias;
+function tendencias(){
+  const o = {}; series().forEach(s=>{ const a = s.a.filter(e=>daysAgo(e.d)<=42); if(vale(a,18)) (o[s.k]=o[s.k]||[]).push(cambio(a)); });
+  for(const k in o) o[k] = media(o[k]); return o;
 }
-const consejo = v => v<6 ? 'Llevas 3 semanas o más igual. Descansa el tiempo completo y busca una repetición más.' : v<9 ? 'Llevas mucho tiempo igual. Baja un 10 % el peso y vuelve a subir poco a poco.' : 'Llevas mucho tiempo igual. Prueba la alternativa unas semanas, en «Cambiar o saltar».';
+const sube_ = c => c>1.5 ? 1 : c<-2.5 ? -1 : 0;
+/* semanas sin mejorar ni la mejor serie ni la media (más de un 1 %); 0 si no hay datos para decirlo */
+function estancado(k,g){
+  const a = serie(k,g), n = a.length; if(n<MIN_D || daysAgo(a[n-1].d)>21) return 0;
+  const desde = q => { const top = Math.max(...a.map(e=>e[q])); return a.findIndex(e=>e[q]*1.01>=top); }, i = Math.max(desde('v'),desde('m')), veces = n-1-i, dias = between(a[i].d,a[n-1].d);
+  for(let j=i+1;j<n;j++) if(between(a[j-1].d,a[j].d)>=21) return 0;
+  if(veces<3 || dias<20 || (dias/veces<5&&veces<5)) return 0;
+  const sem = Math.floor(dias/7+.2); return sem>=6 && a[n-1].v<Math.max(...a.map(e=>e.v))*.95 ? 0 : sem;   // si has bajado peso a propósito, no avisa
+}
+function consejo(sem,rir){
+  const t = `Llevas ${sem} semanas igual`;
+  if(cuerpo().e==='bien') return `${t}, pero estás bajando de peso: mantener la carga ya es un buen resultado.`;
+  if(rir===3) return `${t} y te sobran repeticiones. Apura hasta que te queden 1 o 2.`;
+  if(rir===0) return `${t} y vas al límite. Descansa el tiempo completo y para cuando te queden 1 o 2.`;
+  return sem<6 ? `${t}. Descansa el tiempo completo y busca una repetición más.` : sem<9 ? `${t}. Baja un 10 % el peso y vuelve a subir poco a poco.` : `${t}. Prueba la alternativa unas semanas, en «Cambiar o saltar».`;
+}
+/* peso, cintura y fuerza leídos juntos */
+function cuerpo(){
+  const M = S.v5.med.filter(m=>daysAgo(m.d)<=100), de = k => M.filter(m=>m[k]!=null), P = de('peso'), C = de('cintura'), dif = a => a.length<2||between(a[0].d,a[a.length-1].d)<18 ? null : a;
+  const T = Object.values(tendencias()), f = T.length>=3 ? mediana(T) : null, p = P.length>=3 ? dif(P) : null, c = dif(C);
+  if(!p || f==null){
+    const q = []; if(!p) q.push(P.length<3?`${pl(3-P.length,'pesada más','pesadas más')}, en 3 semanas o más`:'pesadas más separadas, en 3 semanas o más'); if(f==null) q.push('4 días con pesos en al menos 3 ejercicios');
+    return {e:'faltan',t:`Para leer juntos peso, cintura y fuerza hacen falta: ${q.join('; ')}.`}; }
+  const n = p.length>=4?2:1, w = media(p.slice(-n).map(m=>m.peso)) - media(p.slice(0,n).map(m=>m.peso)), dw = w/p[0].peso*100, sem = between(p[0].d,p[p.length-1].d)/7, dc = c ? c[c.length-1].cintura-c[0].cintura : 0;
+  const baja = dw<=-1 || (dc<=-1.5&&dw<1), S_ = sube_(f);
+  if(baja && S_<0) return {e:'mal',t:`Bajas de peso y también de fuerza.${-dw/sem>1?' Vas rápido: come un poco más y baja más despacio.':' Descansa bien y no recortes más la comida.'}`};
+  if(baja) return {e:'bien',t:`Estás bajando ${dw<=-1?'peso':'cintura'} y ${S_>0?'ganando':'manteniendo'} fuerza. Vas bien: sigue igual.`};
+  if(dw>=1 && dc>=1.5) return {e:'mal',t:'Suben el peso y la cintura. Si quieres perder grasa, come un poco menos.'};
+  if(S_>0) return {e:'ok',t:`El peso ${dw>=1?'sube':'sigue igual'} y ganas fuerza${c&&dc<1.5?', sin que suba la cintura':''}. Buena señal: sigue igual.`};
+  return {e:'ok',t:`Peso y fuerza ${S_<0?'no van a la par: la fuerza baja. Descansa más.':'sin cambios claros. Sigue y vuelve a mirarlo en 2 semanas.'}`};
+}
 /* entreno con la mitad o más de los ejercicios un 5 % por debajo de la vez anterior */
 function flojo(f){
   let n=0, m=0;
@@ -520,21 +607,41 @@ function propuesta(){
   if(u.length===2 && !l.l && daysAgo(l.d)<7 && u.every(flojo)) return {n:4,t:'Llevas 2 entrenos rindiendo menos.',q:'¿Hacemos una semana suave? Una serie menos por ejercicio, para recuperar.'};
   return null;
 }
-function resumen(){
-  const fin = S.v5.fin, wd = (new Date().getDay()+6)%7, sem = fin.filter(f=>daysAgo(f.d)<=wd).length, mes = fin.filter(f=>daysAgo(f.d)<28).length;
-  const edad = fin.length ? daysAgo(fin[0].d) : 0, out = [`<b>Esta semana:</b> ${sem} de 4 entrenos.${edad>=14?` <b>Últimas 4 semanas:</b> ${edad>=27?`${mes} de 16`:mes}.`:''}`];
-  const S35 = series().map(s=>({...s,b:s.a.filter(e=>daysAgo(e.d)<=35)})).filter(s=>s.b.length>=2).map(s=>({k:s.k,c:cambio(s.b)}));
-  const por = {}; S35.forEach(s=>(por[s.k]=por[s.k]||[]).push(s.c)); const cs = Object.values(por).map(media);
-  if(cs.length){ const up = cs.filter(c=>c>1).length, dn = cs.filter(c=>c<-2.5).length, eq = cs.length-up-dn;
-    out.push(`<b>Último mes:</b> ${[up&&`${pl(up,'ejercicio sube','ejercicios suben')}`,eq&&`${eq} ${eq===1?'sigue':'siguen'} igual`,dn&&`${dn} ${dn===1?'baja':'bajan'}`].filter(Boolean).join(', ')}.`); }
+/* fuerza en los ejercicios de pecho frente al resto, en las últimas 12 semanas */
+function pechoTxt(){
   const g = {p:[],r:[]}, vistos = {};
-  series().forEach(s=>{ const b = s.a.filter(e=>daysAgo(e.d)<=84); if(b.length>=4 && between(b[0].d,b[b.length-1].d)>=20) (vistos[s.k]=vistos[s.k]||[]).push(cambio(b)); });
+  series().forEach(s=>{ const b = s.a.filter(e=>daysAgo(e.d)<=84); if(vale(b,35)) (vistos[s.k]=vistos[s.k]||[]).push(cambio(b)); });
   for(const k in vistos) g[/^Pecho/.test(NAMES[k].m)?'p':'r'].push(media(vistos[k]));
-  if(g.p.length>=2 && g.r.length>=3){ const p = mediana(g.p), r = mediana(g.r), f = v => (v>0?'+':'')+num(Math.round(v))+' %';
-    out.push(`<b>Pecho:</b> ${f(p)}. <b>Resto:</b> ${f(r)}. ${p<=r-5?'Tu pecho sube más despacio. Ya es lo que más entrenas: no añadas series, descansa los 2:30 completos.':p>=r+2?'Tu pecho va por delante.':'Van a la par.'}`); }
-  else if(Object.keys(S.logs).length) out.push('<b>Pecho:</b> cuando lleves unas 4 semanas apuntando pesos, verás aquí si crece al ritmo del resto.');
-  return out;
+  if(g.p.length<2 || g.r.length<3) return 'Hacen falta 5 semanas apuntando pesos para comparar la fuerza del pecho con la del resto.';
+  const p = mediana(g.p), r = mediana(g.r), f = v => (v>0?'+':'')+num(Math.round(v))+' %';
+  return `<b>Fuerza en pecho:</b> ${f(p)}. <b>Resto:</b> ${f(r)}. ${p<=r-5?'El pecho avanza más despacio. Ya es lo que más entrenas: no añadas series, descansa los 2:30 completos.':p>=r+2?'El pecho va por delante.':'Van a la par.'}`;
 }
+
+/* ---- Series por músculo ---- */
+const activos = new Set(DAYS.flatMap(d=>d.ex.flatMap(r=>[EX[r[0]].k,...(EX[r[0]].alt||[]).map(a=>a.k)])));   // ejercicios de la rutina actual
+const tiene = (x,k) => EX[x].k===k || (EX[x].alt||[]).some(a=>a.k===k);
+const huecoDe = (id,k) => (day(id).ex.find(r=>tiene(r[0],k))||[])[0] || Object.keys(EX).find(x=>EX[x].k===k) || Object.keys(EX).find(x=>tiene(x,k));
+/* series de cada ejercicio en un entreno. Los guardados por versiones anteriores no traen detalle: se saca de los pesos apuntados y `falta` son las que no se sabe de qué eran */
+function detalle(f){
+  let x = f.x; if(!x || (f.n&&!suma(x))){ x = {}; deEntreno(f).forEach(([k,e])=>{ const q = huecoDe(f.id,k); if(q) x[q] = (x[q]||0)+real(e).length; }); }
+  return {x,falta:Math.max(0,f.n-suma(x))};
+}
+const plan = (d,suave,xs) => d.ex.filter(r=>!xs||xs.includes(r[0])).reduce((a,r)=>a+(suave?Math.max(1,r[1]-1):r[1]),0);
+const sumaX = (x,xs) => (xs||[]).reduce((a,q)=>a+(x[q]||0),0);
+/* la vuelta en curso (o la última, si está completa), con lo que llevas a medias */
+function ronda(){
+  const F = S.v5.fin.concat(Object.keys(S.v5.open).filter(id=>total(id)[0]).map(id=>{ const x = hechas(id); return {d:open_(id).d,id,n:suma(x),x,l:open_(id).l,ab:1}; })).sort(porFecha);
+  const r = rondas(F).pop() || [], x = {}; let s = 0, falta = 0, sv = S.v5.suave;
+  r.forEach(f=>{ const q = detalle(f); for(const k in q.x) x[k] = (x[k]||0)+q.x[k]; falta += q.falta; s += suma(q.x)+q.falta; });
+  const pend = DAYS.map(d=>{ const f = r.find(q=>q.id===d.id); return [d,f ? !!f.l : sv-->0]; }), obj = xs => pend.reduce((a,[d,l])=>a+plan(d,l,xs),0);
+  return {n:r.filter(f=>!f.ab).length,s,o:obj(),falta,llena:r.length===4&&!r.some(f=>f.ab),m:MUSC.map(([n,xs,comp,ay])=>({n,h:sumaX(x,xs),o:obj(xs),c:sumaX(x,ay)}))};
+}
+/* media por vuelta en las últimas 4 vueltas completas, normales y con detalle */
+function mediaRondas(){
+  const R = rondas(S.v5.fin).filter(r=>r.length===4&&!r.some(f=>f.l||detalle(f).falta)).slice(-4);
+  return {n:R.length,m:R.length<2?null:MUSC.map(([n,xs])=>({n,v:R.reduce((a,r)=>a+r.reduce((b,f)=>b+sumaX(detalle(f).x,xs),0),0)/R.length}))};
+}
+const SEMANA = DAYS.reduce((a,d)=>a+plan(d,false),0);
 
 /* ============ Pantalla: lista del día ============ */
 let sel = null;      // día que estás mirando
@@ -543,6 +650,9 @@ const img = i => `img/${i}.webp`;
 const reps = r => `${r[2]} a ${r[3]}`;
 const go = h => { dentro = true; location.hash = h; };
 const lista = () => { fold = null; hOpen = hEdit = null; if(dentro){ dentro = false; history.back(); } else location.replace('#'); };
+/* pantallas de dentro de «Tu progreso» */
+const atras = () => { hOpen = hEdit = null; if(dentro) history.back(); else location.replace('#pesos'); };
+const topeP = (t='Progreso') => `<div class="top"><button class="icon back" id="back">${ic('back')}${t}</button></div>`;
 const tope = (r='') => `<div class="top"><button class="icon back" id="back">${ic('back')}Lista</button>${r}</div>`;
 const barra = (a,b) => `<div class="prog" role="img" aria-label="${a} de ${b} series hechas"><i style="width:${Math.round(a/b*100)}%"></i></div>`;
 
@@ -550,47 +660,30 @@ function home(){
   const nx = nextId(); if(!sel) sel = nx;
   const d = day(sel), [a,b] = total(sel), l = S.v5.fin[S.v5.fin.length-1], o = open_(sel);
   const hoy = l && l.d===today() && a===0 && !o;
-  const first = d.ex.findIndex(r=>!isDone(sel,r)), calOk = !!(o&&o.cal), otro = o && o.d!==today() && o.re;
-  const wd = (new Date().getDay()+6)%7, hechos = S.v5.fin.filter(f=>daysAgo(f.d)<=wd).map(f=>f.id);
-  const libre = !a && !hoy && !otro && [0,3,4].includes(wd);
-  const rest = !libre ? '' : wd===4 ? '<b>Viernes: descanso.</b> Camina un rato si te apetece.' : `<b>${wd?'Jueves':'Lunes'}: cardio suave,</b> 20-25 minutos de bici o caminando.`;
+  const first = d.ex.findIndex(r=>!isDone(sel,r)), otro = o && o.d!==today() && o.re;
+  const hechos = vuelta();
   const av = S.v5.aviso, pr = !av && propuesta();
   app.innerHTML = `
   <div class="top"><b>Entreno</b><button class="icon more ${needBackup()?'dot':''}" id="menu" aria-label="Menú${needBackup()?': conviene guardar una copia':''}">${ic('menu')}</button></div>
-  <div class="days" role="group" aria-label="Elegir día">${DAYS.map(x=>`<button class="day" data-d="${x.id}" aria-pressed="${x.id===sel}" aria-label="Día ${x.n}, ${x.t}, ${x.dia}${hechos.includes(x.id)?', hecho esta semana':''}">${x.t}<small>${x.wd}${hechos.includes(x.id)?ic('ok','y'):''}</small></button>`).join('')}</div>
+  <div class="days" role="group" aria-label="Elegir día">${DAYS.map(x=>`<button class="day" data-d="${x.id}" aria-pressed="${x.id===sel}" aria-label="${x.t}, día ${x.n}${hechos.includes(x.id)?', hecho':''}">${x.t}<small>Día ${x.n}${hechos.includes(x.id)?ic('ok','y'):''}</small></button>`).join('')}</div>
   ${av?`<div class="box">${av.ok?`<b>Cerramos tu entreno del ${esc(fecha(av.d))}:</b> ${av.a} de ${av.b} series.`:`<b>Tu entreno del ${esc(fecha(av.d))} se quedó en ${av.a} de ${av.b} series</b> y no cuenta como hecho.`}<div class="acts"><button class="sec p2" id="avr">Seguir con él</button><button class="sec p2" id="avx">De acuerdo</button></div></div>`:''}
   ${pr?`<div class="box"><b>${pr.t}</b> ${pr.q}<div class="acts"><button class="sec p2" id="prs">Sí, suave</button><button class="sec p2" id="prn">Ahora no</button></div></div>`:''}
   ${hoy?`<div class="box ok">Hoy ya has hecho ${day(l.id).t.toLowerCase()}. Descansa. <button class="lk" id="reab">Corregirlo</button></div>`:''}
-  <div class="lead"><h1 tabindex="-1">${o&&(a||calOk||o.re)?'En curso: ':sel===nx?(hoy||libre?'Próximo: ':'Te toca: '):''}${d.t}, día ${d.n}</h1>
-  <p>${otro?`Entreno del ${fecha(o.d)} · `:''}${a?`${a} de ${b} series hechas`:`${pl(d.ex.length,'ejercicio','ejercicios')} · unos ${light(sel)?Math.round(d.min*.65/5)*5:d.min} minutos`}${light(sel)?` · semana suave`:''}</p>${a?barra(a,b):''}</div>
-  ${rest?`<div class="box">${rest}</div>`:''}
-  <button class="row ${calOk?'done':''}" id="cal"><img src="${img('cal-bici')}" alt="" width="104" height="86"><span class="t"><span class="n">Calentamiento</span><span class="s">5 minutos</span></span><span class="st">${ic(calOk?'ok':'next')}</span></button>
+  <div class="lead"><h1 tabindex="-1">${o&&(a||o.re)?'En curso: ':sel===nx?(hoy?'Próximo: ':'Te toca: '):''}${d.t}, día ${d.n}</h1>
+  <p>${otro?`Entreno del ${fecha(o.d)} · `:''}${a?`${a} de ${b} series hechas`:`${pl(d.ex.length,'ejercicio','ejercicios')} · ${b} series · unos ${light(sel)?Math.round(d.min*.65/5)*5:d.min} minutos`}${light(sel)?` · semana suave`:''}</p>${a?barra(a,b):''}</div>
   ${d.ex.map((r,i)=>{ const c=cur(sel,r[0]), n=doneN(sel,r), ok=isDone(sel,r);
     return `<button class="row ${ok?'done':''}" data-i="${i}"><img src="${img(c.i)}" alt="" width="104" height="86"><span class="t"><span class="n">${c.n}</span><span class="s">${ok?'Hecho':`${pl(nSets(r,sel),'serie','series')} de ${reps(r)}`}</span></span><span class="st">${ok?ic('ok'):n?`${n}/${nSets(r,sel)}`:ic('next')}</span></button>`; }).join('')}
-  <div class="bar"><div>${(a||otro)&&first>=0?'<button class="go soft narrow" id="end">Terminar</button>':''}<button class="go" id="go">${first<0?'Terminar entreno':hechoHoy(sel)?'Corregir':a||calOk?'Seguir':'Empezar'}</button></div></div>`;
+  <div class="bar"><div>${(a||otro)&&first>=0?'<button class="go soft narrow" id="end">Terminar</button>':''}<button class="go" id="go">${first<0?'Terminar entreno':hechoHoy(sel)?'Corregir':a||(o&&o.w&&Object.keys(o.w).length)?'Seguir':'Empezar'}</button></div></div>`;
   app.querySelectorAll('.day').forEach(b=>b.onclick=()=>{ sel=b.dataset.d; home(); scrollTo(0,0); $(`.day[data-d="${sel}"]`).focus({preventScroll:true}); });
   app.querySelectorAll('.row[data-i]').forEach(b=>b.onclick=()=>corrige()||go(`${sel}-${+b.dataset.i+1}`));
   $('#menu').onclick = menu;
   /* si este día ya está terminado hoy, se vuelve a abrir en vez de empezarlo de cero */
   const corrige = ()=>{ if(!hechoHoy(sel)) return false; reabrir(sel,today(),ultimo&&ultimo.id===sel&&ultimo.o.d===today()?ultimo.o:null); home(); scrollTo(0,0); return true; };
-  $('#cal').onclick = ()=>corrige()||go('cal-'+sel);
-  $('#go').onclick = ()=>{ if(corrige()) return; if(first<0) finish(); else go(a||calOk ? `${sel}-${first+1}` : 'cal-'+sel); };
+  $('#go').onclick = ()=>{ if(corrige()) return; if(first<0) finish(); else go(`${sel}-${first+1}`); };
   if($('#end')) $('#end').onclick = finish;
   if(av){ $('#avr').onclick = ()=>{ const k=S.v5.aviso; reabrir(k.id,k.d,k.o); home(); }; $('#avx').onclick = ()=>{ delete S.v5.aviso; save(); home(); }; }
   if(pr){ $('#prs').onclick = ()=>{ S.v5.suave = pr.n; vaciar(); save(); home(); }; $('#prn').onclick = ()=>{ S.v5.no = today(); save(); home(); }; }
   if($('#reab')) $('#reab').onclick = ()=>{ reabrir(l.id,l.d,ultimo&&ultimo.id===l.id&&ultimo.o.d===l.d?ultimo.o:null); home(); scrollTo(0,0); };
-}
-
-/* ============ Pantalla: calentamiento ============ */
-function calent(){
-  const id = sel || (sel=nextId()), d = day(id), p = Math.max(0,d.ex.findIndex(r=>!isDone(id,r)));
-  app.innerHTML = `${tope('<span class="mut">5 minutos</span>')}
-  <h1 tabindex="-1" style="margin-bottom:14px">Calentamiento</h1>
-  ${CAL[d.t].map(c=>`<div class="row"><img src="${img(c[0])}" alt="" width="104" height="86"><span class="t"><span class="n">${c[1]}</span><span class="s">${c[2]}</span></span></div>`).join('')}
-  <p class="mut">Después, en cada ejercicio pesado verás qué series suaves hacer antes y con cuánto peso.</p>
-  <div class="bar"><div><button class="go" id="ok"><small>Listo, primer ejercicio</small>${cur(id,d.ex[p][0]).n}</button></div></div>`;
-  $('#back').onclick = lista;
-  $('#ok').onclick = ()=>{ touch(id).cal = 1; save(); location.replace(`#${id}-${p+1}`); };
 }
 
 /* ============ Pantalla: ejercicio ============ */
@@ -606,7 +699,7 @@ function work(id,x,row,c){
   if(kgs.length) w.kg = c.inv?Math.min(...kgs):Math.max(...kgs);
   if(w.kg==null && c.bw) w.kg = 0;
   const viejo = w.kg, mismo = p && (!p.g || p.g===rango(row)), hueco = todas.length ? between(todas[todas.length-1].d,sd(id)) : 0;
-  const parado = p && hueco>=21, sube = mismo && !parado && !suave && w.kg!=null && full(p,hi,row[1]), cab = v => Math.max(lo,Math.min(hi,v));
+  const parado = p && hueco>=21, T = techo(c,row,w.kg), sube = mismo && !parado && !suave && w.kg!=null && full(p,T,row[1]), cab = v => Math.max(lo,Math.min(T,v));
   const tip = s => `<span class="tip">${s}</span>`, st = c.st;
   if(parado && w.kg!=null){
     if(c.bw) w.kg = 0; else if(c.inv) w.kg += 10; else if(w.kg>=10) w.kg = Math.round(w.kg*.85/st)*st;
@@ -615,21 +708,27 @@ function work(id,x,row,c){
     w.kg = c.inv ? Math.max(0,w.kg-st) : w.kg+st;
     w.hint = tip(c.inv ? (w.kg<=0?'¡Prueba hoy sin ayuda!':`Hoy prueba con ${num(w.kg)} kg de ayuda.`) : c.bw ? `Hoy prueba con ${num(w.kg)} kg extra.` : `Hoy prueba con ${num(w.kg)} kg.`);
   } else if(mismo && !suave){
-    const v = estancado(c.k,p.g||'');
-    if(base[0][1]<lo && w.kg>0 && !c.inv) w.hint = tip(`Si hoy tampoco llegas a ${lo}, baja un poco el peso.`);
-    else if(v) w.hint = tip(consejo(v));
+    const v = estancado(c.k,p.g||''), q = rirDe(p);
+    if(T>hi && w.kg && full(p,hi,row[1])) w.hint = tip(`Llega a ${T} en todas las series antes de subir: el siguiente peso es un salto grande.`);
+    else if(base[0][1]<lo && w.kg>0 && !c.inv) w.hint = tip(`Si hoy tampoco llegas a ${lo}, baja un poco el peso.`);
+    else if(v) w.hint = tip(consejo(v,q));
+    else if(q===3) w.hint = tip('La última vez te sobraban 3 o más: busca más repeticiones.');
+    else if(q===0) w.hint = tip(`La última vez llegaste al límite: para cuando podrías hacer ${row[4]<=90?'1 o 2':2} más.`);
   }
   for(let i=0;i<n;i++){ const q = base[i]||base[base.length-1];
     w.r[i] = !q || parado ? lo : sube ? (c.bw||c.inv ? Math.max(lo,hi-1) : cab(Math.floor(30*(viejo*(1+q[1]/30)/w.kg-1)))) : cab(q[1]); }
   if(t){ const m = real(t); if(m.length) w.kg = m[m.length-1][0] ?? w.kg; }
   return w;
 }
+const otroHecho = (id,x,xs) => day(id).ex.some(r=>r[0]!==x&&(!xs||xs.includes(r[0]))&&marks(id,r[0]).some(Boolean));
+function tocaCalentar(id,x){ if(day(id).cal.includes(x)) return true; const g = GRUPO.find(a=>a.includes(x)); return !!g && !otroHecho(id,x,g); }
 function warm(d,x,row,c,w){
   const v = SUAVE[x]; if(!v) return '';
-  if(typeof v==='string') return c.alt && !c.inv && x!=='bulgara' ? '1 serie de 8 con poco peso.' : v;
-  const kg = w.kg, r = f => num(Math.max(c.st,Math.round(kg*f/c.st)*c.st)), fin = 'Descansa 1 minuto entre ellas y 2 antes de empezar.';
-  if(d.w3.includes(x)) return kg>=15 ? `${r(.4)} kg × 10, ${r(.65)} kg × 6 y ${r(.85)} kg × 3. ${fin}` : `3 series subiendo el peso: 10, 6 y 3 repeticiones. ${fin}`;
-  return kg>=10 ? `1 serie de ${v[1]} con ${r(v[0])} kg.` : `1 serie de ${v[1]} con poco peso.`;
+  const frio = !otroHecho(d.id,x) ? ' Si llegas frío, haz antes 3 minutos de bici.' : '';
+  if(typeof v==='string') return (c.inv ? '8 fáciles, con más ayuda.' : !c.alt ? v : c.lado ? '1 serie de 8 con cada pierna, con poco peso.' : '1 serie de 8 con poco peso.')+frio;
+  const kg = w.kg, r = f => num(Math.max(c.st,Math.round(kg*f/c.st)*c.st));
+  if(d.w2.includes(x)) return (kg>=10 ? `${r(.5)} kg × 8 y ${r(.75)} kg × 4.` : '8 repeticiones con poco peso y 4 con algo más.')+' Descansa 2 minutos y empieza.'+frio;
+  return (kg>=10 ? `1 serie de ${v[1]} con ${r(v[0])} kg.` : `1 serie de ${v[1]} con poco peso.`)+frio;
 }
 function exercise(i){
   const id = sel || (sel=nextId()), d = day(id), row = d.ex[i];
@@ -641,20 +740,25 @@ function exercise(i){
     if(t){ const bb = best(c.k,c.inv,antes(c.k,id)), bt = best(c.k,c.inv,[t]), P = real(t);
       if(bb && bt && mejor(bt,bb)) hint = `<span class="tip ok">${bt.v>bb.v?(c.inv?'¡Nunca habías usado tan poca ayuda!':'¡Nuevo máximo!'):'¡Récord de repeticiones con ese peso!'}</span> `;
       if(!light(id)){
-        if(full(t,row[3],row[1])) hint += `<span class="tip">${c.inv&&P[0][0]<=5?'El próximo día, prueba sin ayuda.':c.inv?'El próximo día, menos ayuda.':'El próximo día, un poco más de peso.'}</span>`;
+        const T = techo(c,row,P.length?P[0][0]:null);
+        if(T>row[3] && full(t,row[3],row[1]) && !full(t,T,row[1])) hint += `<span class="tip">El próximo día, busca ${T} repeticiones antes de subir de peso.</span>`;
+        else if(full(t,row[3],row[1])) hint += `<span class="tip">${c.inv&&P[0][0]<=5?'El próximo día, prueba sin ayuda.':c.inv?'El próximo día, menos ayuda.':'El próximo día, un poco más de peso.'}</span>`;
         else if(x==='dominadas' && !c.alt && P.length && P[0][1]<row[2]) hint += '<span class="tip">El próximo día, hazlas en la máquina con ayuda: está en «Cambiar o saltar».</span>'; } } }
   else if(!p && !t) hint = c.bw ? 'Apunta tus repeticiones con − y +.' : `<b>Primera vez:</b> empieza ligero. Si podrías hacer 5 más, sube el peso. Si no llegas a ${row[2]}, bájalo.`;
-  const nx = nextPend(id,i);
+  const nx = nextPend(id,i), o0 = open_(id);
+  /* calentamiento: se marca y se desmarca como una serie, pero no cuenta en los totales. Al corregir un entreno ya hecho no sale */
+  const nw = hechoHoy(id)||(o0&&o0.re), wt = !nw&&tocaCalentar(id,x) ? warm(d,x,row,c,w) : '', wo = !nw&&!wt&&d.op.includes(x) ? warm(d,x,row,c,w) : '', wOk = !!(o0&&o0.w&&o0.w[x]), wToca = wt && !wOk && !doneN(id,row);
   /* se guarda el dato solo si has puesto peso o tocado las repeticiones: sin apuntar, la serie solo se marca */
   const guarda = ()=> (w.kg!=null && !(c.bw&&w.kg===0&&!w.user&&!p)) || w.user;
   const dato = s => guarda() ? `${w.kg!=null&&!(c.bw&&w.kg===0)?(c.bw?'+':'')+num(w.kg)+' kg × ':''}${pl(w.r[s]??row[2],'repetición','repeticiones')}` : 'Sin apuntar peso';
+  const pide = ok && t && real(t).length>0;   // esfuerzo de la última serie: opcional, solo si has apuntado algo
   app.innerHTML = `
   ${tope(`<span class="mut">Ejercicio ${i+1} de ${d.ex.length}</span>`)}${barra(ta,tb)}
   <img class="pic" src="${img(c.i)}" alt="${esc(c.n)}">
   <h1 tabindex="-1">${c.n}</h1>
   <p class="do"><b>${pl(n,'serie','series')}</b> de <b>${reps(row)}</b> repeticiones${c.lado?` con cada ${c.lado}`:''}</p>
-  <p class="how">Para cuando podrías hacer ${light(id)?4:2} más · Descansa ${PAUSA[row[4]]}</p>
-  ${warm(d,x,row,c,w)?`<p class="warm"><b>Antes, calienta:</b> <span id="wm">${warm(d,x,row,c,w)}</span></p>`:''}
+  <p class="how">Para cuando podrías hacer ${light(id)?4:row[4]<=90?'1 o 2':2} más · Descansa ${PAUSA[row[4]]}</p>
+  ${wt?`<div class="warm ${wOk?'on':''}"><div><b>Calentamiento</b><span id="wm">${wt}</span></div><button class="chk" id="wb" aria-pressed="${wOk}" aria-label="Calentamiento hecho">${wOk?ic('ok'):'Hecho'}</button></div>`:wo?`<p class="how">Calentamiento opcional: <span id="wm">${wo}</span></p>`:''}
   ${p||hint?`<p class="last">${p?`Última vez: <b>${setsTxt(p,c.bw)}</b> (${cuando(p.d)}). `:''}${hint}</p>`:''}
   ${note?`<p class="note">${ic('note')}<span>${esc(note)}</span></p>`:''}
   <div class="set kg"><label class="lb" for="kg">${c.inv?'Ayuda':c.bw?'Extra':'Peso'}<small>${c.man?'kg cada una':'kg'}</small></label>
@@ -666,7 +770,8 @@ function exercise(i){
       <button class="chk" aria-pressed="${on}" aria-label="Serie ${s+1} hecha">${on?ic('ok'):'Hecha'}</button></div>`; }).join('')}
   <div class="two"><button class="sec" id="bh" aria-expanded="${fold==='how'}">Cómo se hace</button><button class="sec" id="ba" aria-expanded="${fold==='alt'}">Cambiar o saltar</button></div>
   <div id="fold">${fold==='how'?howHtml(x,e,c):fold==='alt'?altHtml(id,x,e,c,nx):''}</div>
-  <div class="bar"><div><button class="go" id="nx">${!ok ? `<small id="dt">${dato(sig)}</small>Serie ${sig+1} hecha`
+  ${pide?'<div style="height:64px"></div>':''}
+  <div class="bar">${pide?`<div class="rir" role="group" aria-label="Opcional: cuántas repeticiones más podías hacer en la última serie"><span>¿Cuántas más podías hacer?</span>${[0,1,2,3].map(v=>`<button data-rir="${v}" aria-pressed="${rirDe(t)===v}" aria-label="${RIR[v]}">${v===3?'3+':v}</button>`).join('')}</div>`:''}<div><button class="go" id="nx">${wToca ? '<small>Antes de la serie 1</small>Calentamiento hecho' : !ok ? `<small id="dt">${dato(sig)}</small>Serie ${sig+1} hecha`
     : nx<0 ? 'Terminar entreno' : `<small>Siguiente</small>${cur(id,d.ex[nx][0]).n}`}</button></div></div>`;
   const pinta = ()=>{ if($('#wm')) $('#wm').textContent = warm(d,x,row,c,w); if($('#dt')) $('#dt').textContent = dato(sig); };
   const marca_ = s => {
@@ -681,8 +786,18 @@ function exercise(i){
     di(on?`Serie ${s+1} deshecha`:`Serie ${s+1} hecha. ${q?`${q===1?'Queda':'Quedan'} ${q}`:'Ejercicio terminado'}`);
     $('#nx').focus({preventScroll:true});
   };
+  const calienta = ()=>{
+    if(Date.now()-toque<450) return; toque = Date.now();
+    const o = touch(id); if(wOk) delete o.w[x]; else (o.w||(o.w={}))[x] = 1;
+    save(); keep(i); di(wOk?'Calentamiento desmarcado':'Calentamiento hecho'); $('#nx').focus({preventScroll:true});
+  };
+  if($('#wb')) $('#wb').onclick = calienta;
+  app.querySelectorAll('[data-rir]').forEach(b=>b.onclick=()=>{
+    const u = real(t).pop(), v = +b.dataset.rir; if(u[2]===v) u.length = 2; else u[2] = v;
+    touch(id); save(); keep(i); const f = $(`[data-rir="${v}"]`); if(f) f.focus({preventScroll:true});
+  });
   $('#back').onclick = lista;
-  $('#nx').onclick = ()=>{ if(!ok) return marca_(sig); if(Date.now()-toque<450) return; fold=null; if(nx<0) finish(); else location.replace(`#${id}-${nx+1}`); };
+  $('#nx').onclick = ()=>{ if(wToca) return calienta(); if(!ok) return marca_(sig); if(Date.now()-toque<450) return; fold=null; if(nx<0) finish(); else location.replace(`#${id}-${nx+1}`); };
   $('#bh').onclick = ()=>{ fold = fold==='how'?null:'how'; keep(i); $('#bh').focus({preventScroll:true}); };
   $('#ba').onclick = ()=>{ fold = fold==='alt'?null:'alt'; keep(i); $('#ba').focus({preventScroll:true}); };
   const kg = $('#kg');
@@ -729,7 +844,7 @@ function bindFold(id,x,c,i,nx){
   if($('#luego')) $('#luego').onclick = ()=>{ fold=null; location.replace(`#${id}-${nx+1}`); };
   app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{
     if(marks(id,x).some(Boolean)) return toast('Desmarca antes las series hechas');
-    const o = touch(id); if(b.dataset.a) o.alt[x]=b.dataset.a; else delete o.alt[x];
+    const o = touch(id); if(b.dataset.a) o.alt[x]=b.dataset.a; else delete o.alt[x]; if(o.w) delete o.w[x];
     save(); fold=null; exercise(i); scrollTo(0,0);
   });
 }
@@ -742,7 +857,7 @@ async function finish(){
   if(!open_(id)) return;
   const max = []; let comp = 0, mas = 0;
   d.ex.forEach(r=>{ const c=cur(id,r[0]), t=nowLog(c.k,id); if(!t) return; const an=antes(c.k,id), a=best(c.k,c.inv,an), b=best(c.k,c.inv,[t]); if(a&&b&&mejor(b,a)) max.push([c,b]);
-    const p=prev(c.k,rango(r),id), v=marca(c.k,t), u=p&&(p.g||'')===rango(r)&&marca(c.k,p); if(v&&u){ comp++; if(v>u*1.001||mejor(b,best(c.k,c.inv,[p]))) mas++; } });
+    const p=prev(c.k,rango(r),id), v=marca(c.k,t), u=p&&(p.g||'')===rango(r)&&marca(c.k,p); if(v&&u){ comp++; if(v.v>u.v*1.001||v.m>u.m*1.001||mejor(b,best(c.k,c.inv,[p]))) mas++; } });
   const n = total(id)[0], suave = S.v5.suave; ultimo = {id,suave,o:JSON.parse(JSON.stringify(open_(id)))};
   close_(id); save(); LS.set(KEY+'-auto',JSON.stringify(S)); vaciar(); sel = null; fold = null;
   const f = S.v5.fin.filter(f=>f.id===id&&f.d===ultimo.o.d).pop(), nx = day(nextId()), ciclo = !ultimo.o.re && S.v5.fin.length%16===0;
@@ -752,11 +867,11 @@ async function finish(){
   <div class="cif">${cifra(n,n===1?'serie':'series')}${f&&f.m?cifra(f.m,'minutos'):''}${mas?cifra(`${mas} de ${comp}`,'mejor que la última vez'):''}</div>
   ${max.length?`<div class="box ok"><b>${max.length===1?'Récord':'Récords'}</b><br>${max.map(([c,b])=>`${c.n}: ${c.bw&&!b.kg?'':num(b.kg)+' kg'+(c.inv?' de ayuda':c.bw?' extra':'')+' × '}${c.bw&&!b.kg?pl(b.r,'repetición','repeticiones'):b.r}`).join('<br>')}</div>`:''}
   ${ciclo?`<div class="box"><b>${S.v5.fin.length} entrenos hechos: ciclo de 4 semanas completado.</b> Buen momento para medirte. Después sigue con la misma rutina.<div class="acts"><button class="sec p2" id="cmed">Apuntar medidas</button></div></div>`:''}
-  <div class="box"><b>Próximo:</b> ${nx.t.toLowerCase()} (día ${nx.n}), el ${nx.dia}. Si ese día no puedes, hazlo cuando vuelvas.</div></div>
+  <div class="box"><b>Próximo:</b> ${nx.t.toLowerCase()}, día ${nx.n}, cuando te venga bien.<br>Dos días por semana de los que no entrenes: cardio suave, 20-25 minutos.</div></div>
   <div class="bar"><div><button class="go soft narrow" id="desh">Deshacer</button><button class="go" id="fin">Listo</button></div></div>`;
   scrollTo(0,0); $('h1').focus({preventScroll:true}); document.title = 'Entreno terminado';
   $('#fin').onclick = ()=>{ last=''; home(); scrollTo(0,0); };
-  $('#desh').onclick = ()=>{ reabrir(ultimo.id,ultimo.o.d,ultimo.o); if(!ultimo.o.re){ Object.assign(open_(ultimo.id),{i:ultimo.o.i,re:0,cal:ultimo.o.cal}); S.v5.suave = suave; } save(); last=''; home(); scrollTo(0,0); };
+  $('#desh').onclick = ()=>{ reabrir(ultimo.id,ultimo.o.d,ultimo.o); if(!ultimo.o.re){ Object.assign(open_(ultimo.id),{i:ultimo.o.i,re:0}); S.v5.suave = suave; } save(); last=''; home(); scrollTo(0,0); };
   if($('#cmed')) $('#cmed').onclick = ()=>go('medidas');
 }
 
@@ -764,37 +879,76 @@ async function finish(){
 const NAMES = (()=>{ const o={}; for(const x in EX) o[EX[x].k]={n:EX[x].n,i:x,m:EX[x].m}; for(const x in EX) (EX[x].alt||[]).forEach(a=>o[a.k]=o[a.k]||{n:a.n,i:a.i,inv:a.inv,m:EX[x].m}); return o; })();
 const nameOf = k => NAMES[k] || {n:k.split('|')[0]+({a:' (peso libre)',b:' (máquina)'}[k.split('|')[1]]||'')};
 let hOpen = null, hEdit = null;
-/* línea con el mejor peso de cada día, siempre con el mismo rango de repeticiones */
+/* línea de puntos {d,v,t}: la distancia entre puntos es el tiempo real */
+function linea(q){
+  const W=300,H=72,v=q.map(p=>p.v),lo=Math.min(...v),hi=Math.max(...v),tot=between(q[0].d,q[q.length-1].d)||1,u=q[q.length-1];
+  const P = q.map(p=>[8+between(q[0].d,p.d)/tot*(W-16), hi-lo<hi*.002?H/2:H-10-(p.v-lo)/(hi-lo)*(H-20)].map(n=>n.toFixed(1)));
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(`${fecha(q[0].d)}: ${q[0].t}. ${fecha(u.d)}: ${u.t}`)}"><polyline fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${P.join(' ')}"/>${P.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${i===P.length-1?4.5:2.2}" fill="var(--acc)"/>`).join('')}</svg>
+  <div class="eje"><span>${fecha(q[0].d)}<br>${q[0].t}</span><span>${fecha(u.d)}<br>${u.t}</span></div>`;
+}
+/* una gráfica por cada rango de repeticiones: 4 a 6 y 5 a 8 no se comparan entre sí */
 function graf(k){
-  const inv = nameOf(k).inv, a = logsOf(k).filter(e=>real(e).length&&!e.l); if(a.length<2) return '';
-  const g = a[a.length-1].g; let q = a.filter(e=>e.g===g).map(e=>({d:e.d,b:best(k,inv,[e])})).filter(e=>e.b).slice(-30), u = 'kg', val = e=>e.b.kg;
-  if(BW.has(k) && q.every(e=>!e.b.kg)){ u = 'rep.'; val = e=>e.b.r; }
-  if(q.length<2) return '';
-  const v = q.map(val), W=300,H=64,lo=Math.min(...v),hi=Math.max(...v),x=i=>8+i*(W-16)/(v.length-1),y=n=>hi===lo?H/2:H-10-(n-lo)/(hi-lo)*(H-20);
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="De ${num(v[0])} a ${num(v[v.length-1])} ${u}"><polyline fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${v.map((n,i)=>x(i).toFixed(1)+','+y(n).toFixed(1)).join(' ')}"/><circle cx="${x(v.length-1)}" cy="${y(v[v.length-1])}" r="4.5" fill="var(--acc)"/></svg>
-  <div class="eje"><span>${fecha(q[0].d)}: ${num(v[0])} ${u}</span><span>${fecha(q[q.length-1].d)}: ${num(v[v.length-1])} ${u}</span></div>`;
+  const L = series().filter(s=>s.k===k).sort((a,b)=>porFecha(b.a[b.a.length-1],a.a[a.a.length-1])), ok = L.filter(s=>s.a.length>1).slice(0,3);
+  if(!L.length) return '';
+  if(!ok.length) return '<p class="mut" style="font-size:.875rem;margin:4px 0 8px">La gráfica sale con 2 días en el mismo rango de repeticiones.</p>';
+  return ok.map(s=>`<div class="gr"><b>${s.g?`Series de ${s.g.replace('-',' a ')}`:'Rutina anterior'}</b>${linea(s.a.slice(-30).map(e=>({d:e.d,v:e.m,t:setsTxt(e.e,BW.has(k))})))}</div>`).join('')+'<p class="mut" style="font-size:.8125rem;margin-bottom:8px">La línea junta kilos y repeticiones de todas las series.</p>';
+}
+/* cómo va un ejercicio: [clase, texto] */
+function estado(k,T){
+  const E = series().filter(s=>s.k===k), v = Math.max(0,...E.map(s=>estancado(k,s.g)));
+  if(v) return ['pa',`Igual desde hace ${v} semanas`];
+  if(T[k]!=null){ const c = sube_(T[k]); return c>0 ? ['up',`Sube ${num(Math.round(T[k]))} % en 6 semanas`] : c<0 ? ['pa',`Baja ${num(Math.round(-T[k]))} % en 6 semanas`] : ['','Se mantiene']; }
+  const m = Math.max(0,...E.map(s=>s.a.filter(e=>daysAgo(e.d)<=42).length));
+  return ['',m>=MIN_D?'Faltan datos: menos de 3 semanas':`Faltan datos: ${m} de ${MIN_D} días`];
 }
 function hist(){
-  const ord = Object.keys(NAMES), ks = Object.keys(S.logs).filter(k=>logsOf(k).some(e=>real(e).length)), est = series().map(s=>[s.k,estancado(s.k,s.g)]).filter(s=>s[1]);
-  ks.sort((a,b)=>(ord.indexOf(a)<0?999:ord.indexOf(a))-(ord.indexOf(b)<0?999:ord.indexOf(b)));
+  const hay = S.v5.fin.length || Object.keys(S.logs).length, r = ronda(), T = tendencias(), A = Object.keys(T).filter(k=>activos.has(k)).map(k=>sube_(T[k])), c = cuerpo(), n = q => A.filter(v=>v===q).length;
+  const est = series().filter(s=>activos.has(s.k)).map(s=>[s,estancado(s.k,s.g)]).filter(s=>s[1]).sort((a,b)=>b[1]-a[1]), u = S.v5.med[S.v5.med.length-1];
+  const max = Math.max(0,...series().filter(s=>activos.has(s.k)).map(s=>s.a.filter(e=>daysAgo(e.d)<=42).length));
+  const av = []; if(c.e==='bien'||c.e==='mal') av.push(`<b>Peso y fuerza.</b> ${c.t}`);
+  if(c.e!=='bien') est.filter((s,i)=>est.findIndex(q=>q[0].k===s[0].k)===i).forEach(([s,v])=>av.push(`<b>${nameOf(s.k).n}.</b> ${consejo(v,rirDe(s.a[s.a.length-1].e))}`));
+  const fila = (id,n,s) => `<button class="row fina" id="${id}"><span class="t"><span class="n">${n}</span><span class="s">${s}</span></span><span class="st">${ic('next')}</span></button>`;
   app.innerHTML = `${tope()}<h1 tabindex="-1" style="margin-bottom:14px">Tu progreso</h1>
-  ${S.v5.fin.length||ks.length?`<div class="box res_">${resumen().map(r=>`<p>${r}</p>`).join('')}</div>`:''}
-  ${est.slice(0,2).map(([k,v])=>`<div class="box"><b>${nameOf(k).n}.</b> ${consejo(v)}</div>`).join('')}
-  <button class="row fina" id="hechos"><span class="t"><span class="n">Entrenos hechos</span><span class="s">${S.v5.fin.length?`${S.v5.fin.length} en total`:'Ver o añadir uno olvidado'}</span></span><span class="st">${ic('next')}</span></button>
-  <h2 class="sub">Tus pesos máximos</h2>
-  ${ks.length?ks.map((k,j)=>{ const c=nameOf(k), b=best(k,c.inv), a=logsOf(k), bw=BW.has(k);
-    return `<details class="h" data-j="${j}" ${hOpen===k?'open':''}><summary>${c.i?`<img src="${img(c.i)}" alt="">`:''}<span class="t">${esc(c.n)}</span><span class="m">${b?`<b>${bw&&!b.kg?`${b.r} rep.`:(bw?'+':'')+num(b.kg)+' kg'}</b><small>${bw&&!b.kg?'':`× ${b.r} · `}${cuando(b.d)}</small>`:'<small>sin peso</small>'}</span></summary>
-    <div class="hs">${hOpen===k?graf(k)+a.map((e,q)=>({e,q})).reverse().map(({e,q})=>hEdit===q?`<div class="hr" style="display:block;padding:8px 0"><b>${fecha(e.d)}</b>${e.s.concat([[null,null]]).slice(0,8).map(v=>`<div class="ed"><input class="ek" inputmode="decimal" aria-label="Kilos" placeholder="kg" value="${v[0]!=null?num(v[0]):''}"> × <input class="er" inputmode="numeric" aria-label="Repeticiones" placeholder="rep." value="${v[1]??''}"></div>`).join('')}<div class="acts"><button class="sec p2" data-cancel>Cancelar</button><button class="sec acc" data-save="${q}">Guardar</button></div></div>`
-      :`<div class="hr"><span class="d">${fecha(e.d)}</span><span class="v">${real(e).length?setsTxt(e,bw):'–'}</span><button class="mini" data-edit="${q}" aria-label="Editar ${fecha(e.d)}">Editar</button><button class="mini" data-del="${q}" aria-label="Borrar ${fecha(e.d)}">Borrar</button></div>`).join('')+`<button class="mini" data-all style="width:100%">Borrar todo este ejercicio</button>`:''}</div></details>`; }).join('')
+  ${hay?`<div class="box"><b>${r.llena?'Última vuelta, completa':'Esta vuelta'}:</b> ${r.n} de 4 entrenos, ${r.s} de ${r.o} series${barra(Math.min(r.s,r.o),r.o).replace('class="prog"','class="prog" style="margin:10px 0 2px"')}</div>
+  <div class="box">${A.length?`<b>Últimas 6 semanas:</b> ${[n(1)&&pl(n(1),'ejercicio sube','ejercicios suben'),n(0)&&`${n(0)} ${n(0)===1?'se mantiene':'se mantienen'}`,n(-1)&&`${n(-1)} ${n(-1)===1?'baja':'bajan'}`].filter(Boolean).join(', ')}.`:`<b>Aún faltan datos para ver si subes.</b> Hacen falta ${MIN_D} días del mismo ejercicio en 3 semanas; llevas ${Math.min(max,MIN_D)}.`}</div>
+  ${av.slice(0,2).map(t=>`<div class="box">${t}</div>`).join('')}`:'<div class="box">Aquí verás tu progreso cuando termines tu primer entreno.</div>'}
+  ${fila('ej','Ejercicios','Pesos máximos, gráficas e historial')}
+  ${fila('mu','Músculos','Series hechas y objetivo')}
+  ${fila('hechos','Entrenos',S.v5.fin.length?`${S.v5.fin.length} en total`:'Ver o añadir uno olvidado')}
+  ${fila('cu','Cuerpo',u?`Peso y medidas. Última vez: ${cuando(u.d)}`:'Peso y medidas')}`;
+  $('#back').onclick = lista;
+  for(const [id,h] of [['ej','ejercicios'],['mu','musculos'],['hechos','hechos'],['cu','medidas']]) $('#'+id).onclick = ()=>{ location.hash = h; };
+}
+function musculos(){
+  const r = ronda(), md = mediaRondas();
+  app.innerHTML = `${topeP()}<h1 tabindex="-1">Músculos</h1>
+  <p class="mut" style="margin:4px 0 12px">${r.llena?'Última vuelta, completa':'Esta vuelta'}: ${r.s} de ${r.o} series</p>
+  <div class="box" style="padding-top:2px;padding-bottom:2px">${r.m.map((m,i)=>`<div class="hr" ${i?'':'style="border-top:0"'}><span class="v"><b>${m.n}</b>${m.c?`<br><small>y ${pl(m.c,'compartida','compartidas')}</small>`:''}</span><span class="pr" aria-hidden="true"><i style="width:${Math.min(100,m.o?m.h/m.o*100:0)}%"></i></span><b class="dif">${m.h} de ${m.o}</b></div>`).join('')}</div>
+  ${r.falta?`<div class="box">${pl(r.falta,'serie','series')} de entrenos antiguos sin detalle: cuentan en el total, pero no se sabe de qué músculo eran.</div>`:''}
+  <div class="box">Una vuelta son tus 4 entrenos: ${SEMANA} series, y ${SEMANA*4} cada 4 vueltas. El calentamiento no cuenta. Las compartidas son series donde ese músculo ayuda. Las del glúteo ya están contadas en el muslo.</div>
+  <h2 class="sub">Media por vuelta</h2>
+  ${md.m?`<div class="box" style="padding-top:2px;padding-bottom:2px">${md.m.map((m,i)=>`<div class="hr" ${i?'':'style="border-top:0"'}><span class="v"><b>${m.n}</b></span><b class="dif">${num(Math.round(m.v*10)/10)} de ${plan0(MUSC[i][1])}</b></div>`).join('')}</div><p class="mut" style="font-size:.875rem">De tus últimas ${md.n} vueltas completas.</p>`:`<div class="box">Sale con 2 vueltas completas. Llevas ${md.n}.</div>`}
+  <h2 class="sub">Pecho</h2><div class="box">${pechoTxt()}</div>`;
+  $('#back').onclick = atras;
+}
+const plan0 = xs => DAYS.reduce((a,d)=>a+plan(d,false,xs),0);
+function ejercicios(){
+  const ord = Object.keys(NAMES), ks = Object.keys(S.logs).filter(k=>logsOf(k).some(e=>real(e).length)), T = tendencias(), pos = k => (activos.has(k)?0:1e3)+(ord.indexOf(k)<0?999:ord.indexOf(k));
+  ks.sort((a,b)=>pos(a)-pos(b)); const viejo = ks.findIndex(k=>!activos.has(k));
+  app.innerHTML = `${topeP()}<h1 tabindex="-1" style="margin-bottom:14px">Ejercicios</h1>
+  ${ks.length?ks.map((k,j)=>{ const c=nameOf(k), b=best(k,c.inv), a=logsOf(k), bw=BW.has(k), act=activos.has(k), e=act?estado(k,T):null, R=a.filter(q=>rirDe(q)!=null).slice(-4);
+    return `${j===viejo?'<h2 class="sub">Fuera de tu rutina actual</h2>':''}<details class="h" data-j="${j}" ${hOpen===k?'open':''}><summary>${c.i?`<img src="${img(c.i)}" alt="">`:''}<span class="t">${esc(c.n)}${e?`<small class="est ${e[0]}">${e[1]}</small>`:''}</span><span class="m">${b?`<b>${bw&&!b.kg?`${b.r} rep.`:(bw?'+':'')+num(b.kg)+' kg'}</b><small>${bw&&!b.kg?'':`× ${b.r} · `}${cuando(b.d)}</small>`:'<small>sin peso</small>'}</span></summary>
+    <div class="hs">${hOpen===k?graf(k)+(R.length>=3?`<p class="mut" style="font-size:.875rem;margin-bottom:8px">Esfuerzo: en los últimos ${R.length} días apuntados te quedaban ${num(Math.round(media(R.map(rirDe))*10)/10)} repeticiones de media.</p>`:'')+a.map((e,q)=>({e,q})).reverse().map(({e,q})=>hEdit===q?`<div class="hr" style="display:block;padding:8px 0"><b>${fecha(e.d)}</b>${e.s.concat([[null,null]]).slice(0,8).map(v=>`<div class="ed"><input class="ek" inputmode="decimal" aria-label="Kilos" placeholder="kg" value="${v[0]!=null?num(v[0]):''}"> × <input class="er" inputmode="numeric" aria-label="Repeticiones" placeholder="rep." value="${v[1]??''}"></div>`).join('')}<div class="acts"><button class="sec p2" data-cancel>Cancelar</button><button class="sec acc" data-save="${q}">Guardar</button></div></div>`
+      :`<div class="hr"><span class="d">${fecha(e.d)}</span><span class="v">${real(e).length?setsTxt(e,bw):'–'}${rirDe(e)!=null?`<br><small class="mut">te quedaban ${RIR[rirDe(e)]}</small>`:''}</span><button class="mini" data-edit="${q}" aria-label="Editar ${fecha(e.d)}">Editar</button><button class="mini" data-del="${q}" aria-label="Borrar ${fecha(e.d)}">Borrar</button></div>`).join('')+`<button class="mini" data-all style="width:100%">Borrar todo este ejercicio</button>`:''}</div></details>`; }).join('')
   :'<div class="box">Aún no hay pesos. Pon los kilos al hacer un ejercicio y aquí verás tu máximo y tu gráfica.</div>'}`;
-  $('#back').onclick = lista; $('#hechos').onclick = ()=>{ location.hash='hechos'; };
-  const again = ()=>{ const y=scrollY; hist(); scrollTo(0,y); }, cambia = ()=>{ vaciar(); save(); again(); };
-  app.querySelectorAll('details.h').forEach(el=>{ const k=ks[el.dataset.j], a=S.logs[k];
-    el.querySelector('summary').onclick = ev=>{ ev.preventDefault(); hOpen = hOpen===k?null:k; hEdit=null; again(); app.querySelectorAll('summary')[el.dataset.j].focus({preventScroll:true}); };
+  $('#back').onclick = atras;
+  const again = ()=>{ const y=scrollY; ejercicios(); scrollTo(0,y); }, cambia = ()=>{ vaciar(); save(); again(); };
+  app.querySelectorAll('details.h[data-j]').forEach(el=>{ const k=ks[el.dataset.j], a=S.logs[k];
+    el.querySelector('summary').onclick = ev=>{ ev.preventDefault(); hOpen = hOpen===k?null:k; hEdit=null; again(); app.querySelector(`details[data-j="${el.dataset.j}"] summary`).focus({preventScroll:true}); };
     el.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{ hEdit=+b.dataset.edit; again(); });
     el.querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>{ hEdit=null; again(); });
     el.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>{
-      const R=[...el.querySelectorAll('.er')], s=[...el.querySelectorAll('.ek')].map((q,z)=>{ const r=parse(R[z].value); return [parse(q.value), r==null||r<0?null:Math.min(200,Math.round(r))]; }).filter(v=>v[0]!=null||v[1]!=null);
+      const R=[...el.querySelectorAll('.er')], s=[...el.querySelectorAll('.ek')].map((q,z)=>{ const r=parse(R[z].value), v=(a[+b.dataset.save].s[z]||[])[2]; return [parse(q.value), r==null||r<0?null:Math.min(200,Math.round(r)), ...(v!=null&&r>0?[v]:[])]; }).filter(v=>v[0]!=null||v[1]!=null);
       if(s.length) a[+b.dataset.save].s=s; else a.splice(+b.dataset.save,1);
       if(!a.length) delete S.logs[k]; hEdit=null; cambia(); });
     el.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{ const q=+b.dataset.del;
@@ -808,10 +962,19 @@ function hist(){
 
 /* ============ Entrenos hechos ============ */
 let fOpen = null, fAdd = false;
+/* últimos 7 días, 4 semanas y 3 meses, y duración media; un periodo sin terminar lo dice */
+function periodos(){
+  const F = S.v5.fin, edad = daysAgo(F[0].d)+1, D = (n,a=0) => F.filter(f=>daysAgo(f.d)>=a&&daysAgo(f.d)<n+a), mins = t => { const m = F.filter(f=>f.m&&!f.l&&day(f.id).t===t).slice(-6).map(f=>f.m); return m.length>1 ? `${t.toLowerCase()} ${Math.round(media(m))} min` : ''; };
+  const col = (n,t) => { const q = D(n); return `<div>${t}<b>${q.length}</b>${q.length===1?'entreno':'entrenos'}<br>${q.reduce((a,f)=>a+f.n,0)} series</div>`; }, dur = ['Torso','Pierna'].map(mins).filter(Boolean);
+  const h = []; if(edad>=56) h.push(`Las 4 semanas anteriores: ${pl(D(28,28).length,'entreno','entrenos')}.`); if(edad<84) h.push(`Llevas ${pl(Math.max(1,Math.floor(edad/7)),'semana','semanas')} con registros: ${edad<28?'el mes y el trimestre aún no están completos':'el trimestre aún no está completo'}.`);
+  h.push(dur.length?`Duración media: ${dur.join(', ')}.`:'Duración media: faltan datos, hacen falta 2 entrenos del mismo tipo.');
+  return `<div class="tr">${col(7,'7 días')}${col(28,'4 semanas')}${col(84,'3 meses')}</div><div class="box">${h.join(' ')}</div>`;
+}
 const deEntreno = f => Object.keys(S.logs).map(k=>[k,logsOf(k).find(e=>e.d===f.d&&(e.id===f.id||(!e.id&&day(f.id).ex.some(r=>[EX[r[0]].k,...(EX[r[0]].alt||[]).map(a=>a.k)].includes(k))))&&real(e).length)]).filter(v=>v[1]);
 function hechos(){
   const F = S.v5.fin, ord = Object.keys(NAMES), again = ()=>{ const y=scrollY; hechos(); scrollTo(0,y); };
-  app.innerHTML = `<div class="top"><button class="icon back" id="back">${ic('back')}Progreso</button></div><h1 tabindex="-1" style="margin-bottom:14px">Entrenos hechos</h1>
+  app.innerHTML = `${topeP()}<h1 tabindex="-1" style="margin-bottom:14px">Entrenos</h1>
+  ${F.length?periodos():''}
   ${fAdd?`<div class="box"><b>Añadir un entreno olvidado</b>
     <div class="set f"><label class="lb" for="ad">Fecha</label><input id="ad" class="campo" type="date" max="${today()}" value="${today(new Date(Date.now()-864e5))}"></div>
     <div class="set f"><label class="lb" for="ai">Entreno</label><select id="ai" class="campo">${DAYS.map(d=>`<option value="${d.id}">${d.t}, día ${d.n}</option>`).join('')}</select></div>
@@ -821,7 +984,7 @@ function hechos(){
     return `<details class="h" data-j="${j}" ${fOpen===j?'open':''}><summary><span class="t">${d.t}, día ${d.n}<small class="mut">${[f.n?pl(f.n,'serie','series'):'',f.m?f.m+' min':'',f.l?'suave':''].filter(Boolean).join(' · ')||'Anotado'}</small></span><span class="m"><small>${cuando(f.d)}</small></span></summary>
     <div class="hs">${fOpen===j?(L.length?L.map(([k,e])=>`<div class="hr"><span class="v">${esc(nameOf(k).n)}<br><span class="mut">${setsTxt(e,BW.has(k))}</span></span></div>`).join(''):'<p class="mut">Sin pesos apuntados.</p>')+'<div class="acts"><button class="sec p2" data-fd>Borrar</button><button class="sec p2" data-fe>Corregir</button></div>':''}</div></details>`; }).join('')
   :'<div class="box">Aquí irán apareciendo tus entrenos terminados.</div>'}`;
-  $('#back').onclick = ()=>{ fOpen=null; fAdd=false; if(dentro) history.back(); else location.replace('#pesos'); };
+  $('#back').onclick = ()=>{ fOpen=null; fAdd=false; atras(); };
   if($('#add')) $('#add').onclick = ()=>{ fAdd=true; again(); };
   if(fAdd){
     $('#a0').onclick = ()=>{ fAdd=false; again(); };
@@ -843,13 +1006,15 @@ const MED = [['peso','Peso','kg'],['cintura','Cintura','cm'],['pecho','Pecho','c
 function medidas(){
   const M = S.v5.med, hoyM = M.find(m=>m.d===today())||{}, ant = k => M.filter(m=>m.d<today()&&m[k]!=null).pop();
   const val = k => { const v = M.filter(m=>m[k]!=null); return [v[0],v[v.length-1]]; };
-  app.innerHTML = `${tope()}<h1 tabindex="-1">Tus medidas</h1>
-  <p class="mut" style="margin:4px 0 14px">Una vez al mes basta. Mídete por la mañana, siempre en el mismo sitio. Rellena solo lo que quieras.</p>
+  app.innerHTML = `${topeP('Atrás')}<h1 tabindex="-1">Cuerpo</h1>
+  <div class="box" style="margin-top:12px">${cuerpo().t}<br><small>Es una orientación: ni el peso ni la cinta miden músculo.</small></div>
+  <p class="mut" style="margin:4px 0 14px">Pésate una vez por semana si puedes; la cinta, una vez al mes. Por la mañana y siempre igual. Rellena solo lo que quieras.</p>
   ${MED.map(([k,n,u])=>`<div class="set med"><label class="lb" for="m-${k}">${n}</label><div class="step"><input id="m-${k}" type="text" inputmode="decimal" autocomplete="off" placeholder="${ant(k)?'antes '+num(ant(k)[k]):''}" value="${hoyM[k]!=null?num(hoyM[k]):''}"></div><span class="mut">${u}</span></div>`).join('')}
   <button class="go" id="mg" style="width:100%;margin:16px 0 22px">Guardar</button>
+  ${[['peso','Peso','kg'],['cintura','Cintura','cm']].map(([k,n,u])=>{ const v = M.filter(m=>m[k]!=null).slice(-40); return v.length>2?`<h2 class="sub">${n}</h2><div class="box">${linea(v.map(m=>({d:m.d,v:m[k],t:num(m[k])+' '+u})))}</div>`:''; }).join('')}
   ${M.length?`<h2 class="sub">Cambio desde el principio</h2><div class="box">${MED.map(([k,n,u])=>{ const [a,b]=val(k); if(!a) return ''; const x=Math.round((b[k]-a[k])*10)/10; return `<div class="hr"><span class="v"><b>${n}</b></span><span>${num(b[k])} ${u}</span><b class="dif">${a===b?'–':(x>0?'+':'')+num(x)+' '+u}</b></div>`; }).join('')}</div>
   ${M.slice().reverse().slice(0,36).map(m=>`<div class="hr"><span class="d">${fecha(m.d)}</span><span class="v">${MED.filter(([k])=>m[k]!=null).map(([k,n])=>`${n.toLowerCase()} ${num(m[k])}`).join(' · ')}</span><button class="mini" data-dm="${m.d}" aria-label="Borrar ${fecha(m.d)}">Borrar</button></div>`).join('')}`:''}`;
-  $('#back').onclick = lista;
+  $('#back').onclick = atras;
   $('#mg').onclick = ()=>{
     const o = {d:today()}; let mal = false; MED.forEach(([k])=>{ const t=$('#m-'+k).value.trim(), v=parse(t); if(!t) return; if(v!=null&&v>0&&v<400) o[k]=v; else mal=true; });
     if(mal) return toast('Revisa los números: hay uno que no se entiende');
@@ -883,19 +1048,17 @@ $('#sheet').addEventListener('click',ev=>{ if(ev.target.id==='sheet') hide(false
 document.addEventListener('keydown',ev=>{ if(ev.key==='Escape'&&!$('#sheet').hidden) hide(false); });
 function ask(t,p,ok,no='Cancelar'){ return new Promise(res=>{ sheet(`<h2 id="sh" tabindex="-1">${esc(t)}</h2><p>${esc(p)}</p><div class="acts">${no?`<button class="go soft" id="no">${esc(no)}</button>`:''}<button class="go" id="si">${esc(ok)}</button></div>`); shut=res; if(no) $('#no').onclick=()=>hide(false); $('#si').onclick=()=>hide(true); }); }
 function menu(){
-  const n = daysAgo(S.meta.lastBackup), v = S.v5, u = v.med[v.med.length-1];
+  const n = daysAgo(S.meta.lastBackup), v = S.v5;
   sheet(`<h2 id="sh" tabindex="-1">Menú</h2>
-  <button class="mi" id="mh">Tu progreso<small>Resumen, entrenos hechos y pesos máximos</small></button>
-  <button class="mi" id="mm">Tus medidas<small>${u?`Última vez: ${cuando(u.d)}`:'Peso, cintura, pecho, brazo y muslo, una vez al mes'}</small></button>
+  <button class="mi" id="mh">Tu progreso<small>Ejercicios, músculos, entrenos y cuerpo</small></button>
   <button class="mi" id="ms">${v.suave?'Quitar la semana suave':'Semana suave'}<small>${v.suave?`Haces una serie menos por ejercicio. ${v.suave===1?'Queda 1 entreno':`Quedan ${v.suave} entrenos`}`:'Una serie menos por ejercicio, si vienes de un parón o estás muy cansado'}</small></button>
   <button class="mi" id="mb">Guardar una copia<small>${n===Infinity?'Aún no has guardado ninguna':n===0?'Última copia: hoy':`Última copia: hace ${pl(n,'día','días')}`}</small></button>
   <button class="mi" id="mr">Recuperar una copia<small>¿Móvil nuevo? Abre aquí tu última copia</small></button>
   ${daysAgo(S.meta.rec)<=7&&LS.get(KEY+'-previa')?'<button class="mi" id="mz">Deshacer la recuperación<small>Vuelve a los datos que tenías antes</small></button>':''}
   ${instalada()?'':'<button class="mi" id="mi">Instalar en el móvil<small>Se abre como una app y funciona sin conexión</small></button>'}
-  <p class="cred">Tus datos se guardan solo en este móvil; nadie más los ve.<br>Versión 2.0. Dibujos: <a href="https://github.com/bryllim/workout-guide" target="_blank" rel="noopener noreferrer">Workout Guide</a>, de Bryl Lim, a partir de <a href="https://github.com/everkinetic/data" target="_blank" rel="noopener noreferrer">Everkinetic</a>, con licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>; recoloreados.</p>
+  <p class="cred">Tus datos se guardan solo en este móvil; nadie más los ve.<br>Versión 2.2. Dibujos: <a href="https://github.com/bryllim/workout-guide" target="_blank" rel="noopener noreferrer">Workout Guide</a>, de Bryl Lim, a partir de <a href="https://github.com/everkinetic/data" target="_blank" rel="noopener noreferrer">Everkinetic</a>, con licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>; recoloreados.</p>
   <div class="acts"><button class="go soft" id="mc">Cerrar</button></div>`);
   $('#mc').onclick=()=>hide(); $('#mh').onclick=()=>hide().then(()=>go('pesos'));
-  $('#mm').onclick=()=>hide().then(()=>go('medidas'));
   $('#ms').onclick=async()=>{ await hide();
     if(v.suave) v.suave=0; else { const q = await elige('Semana suave','Harás una serie menos en cada ejercicio, con el mismo peso y sin apurar. Después todo vuelve solo a lo normal.',[['4 entrenos','Estoy cansado: una semana'],['8 entrenos','Vuelvo de un parón: dos semanas']]); if(q<0) return; v.suave=[4,8][q]; }
     for(const o of Object.values(v.open)) if(!o.re){ if(v.suave) o.l=1; else delete o.l; }
@@ -947,10 +1110,10 @@ async function awake(on){
 /* ============ Navegación (el botón Atrás del móvil vuelve a la lista) ============ */
 let last = null;
 function route(){
-  const h = location.hash.slice(1), m = /^(t1|p1|t2|p2)-(\d+)$/.exec(h), c = /^cal-(t1|p1|t2|p2)$/.exec(h);
-  if(m) sel = m[1]; else if(c) sel = c[1];
-  if(m) exercise(+m[2]-1); else if(c) calent(); else if(h==='pesos') hist(); else if(h==='hechos') hechos(); else if(h==='medidas') medidas(); else { dentro = false; home(); }
-  awake(!!(m||c));
+  const h = location.hash.slice(1), m = /^(t1|p1|t2|p2)-(\d+)$/.exec(h);
+  if(m) sel = m[1];
+  if(m) exercise(+m[2]-1); else if(h==='pesos') hist(); else if(h==='ejercicios') ejercicios(); else if(h==='musculos') musculos(); else if(h==='hechos') hechos(); else if(h==='medidas') medidas(); else { dentro = false; home(); }
+  awake(!!m);
   const t = $('h1'); document.title = !h||!t ? 'Entreno' : t.textContent+' · Entreno';
   if(h!==last){ scrollTo(0,0); if(last!==null && t) t.focus({preventScroll:true}); }
   last = h;
@@ -959,10 +1122,10 @@ addEventListener('hashchange',route);
 let dia = today();
 async function alVolver(){
   if(document.visibilityState!=='visible') return;
-  awake(/^(cal-)?[tp][12](-|$)/.test(location.hash.slice(1)));
+  awake(/^[tp][12]-/.test(location.hash.slice(1)));
   const raw = LS.get(KEY); let c = false;
   if(raw && raw!==saved){ reload_(raw); c = true; }
-  if(sweep()){ vaciar(); sel = null; save(); if(!$('#sheet').hidden) await hide(false); if(/^(cal-)?[tp][12](-|$)/.test(location.hash.slice(1))) return location.replace('#'); c = true; }
+  if(sweep()){ vaciar(); sel = null; save(); if(!$('#sheet').hidden) await hide(false); if(/^[tp][12]-/.test(location.hash.slice(1))) return location.replace('#'); c = true; }
   if(dia!==today()){ dia = today(); vaciar(); c = true; if(!$('#sheet').hidden) await hide(false); }
   if(c && $('#sheet').hidden && last!=='fin') route();
 }
