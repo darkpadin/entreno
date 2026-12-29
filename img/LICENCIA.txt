@@ -7,7 +7,8 @@ Las adaptaciones se distribuyen con la misma licencia.
 Imagenes en color: proceden del PDF "Rutina mensual Upper / Lower" del propietario de la app.
 Generadas con IA (Gemini) para esta app: hip-thrust, bulgara, remo-alto, press-inclinado-mancuernas, press-hombros,
 curl-polea, triceps-polea, gemelos-sentado, extension-cadera, crunch, crunch-a, crunch-b, press-inclinado,
-gemelos-pie, zancada-multipower, alt-asistidas, alt-jalon, alt-remo, alt-press-plano,
+gemelos-pie, curl-femoral, zancada-multipower, alt-asistidas, alt-jalon, alt-remo, alt-press-plano,
 alt-cadera-polea, alt-cruce, alt-crunch, alt-curl, alt-femoral-tumbado, alt-hombros-mancuernas, alt-laterales,
+alt-laterales-maquina, alt-gemelo-prensa, alt-remo-ancho,
 alt-multipower, alt-pajaros, alt-triceps-mancuerna, alt-zancada y
 las del calentamiento (cal-*), salvo cal-escapulas.
